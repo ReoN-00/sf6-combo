@@ -3,16 +3,6 @@
 スマホのホーム画面に追加して使う、スト6のコンボ早見表アプリ（PWA）。
 データは使う人それぞれの端末に保存されます。
 
-## GitHub Pagesで公開する手順
-
-1. GitHubで新しいリポジトリを作る（例：`sf6-combo`、Public）
-2. 「Add file」→「Upload files」で、このフォルダのファイルを全部アップロードして Commit
-   - index.html / sw.js / manifest.webmanifest / icon-192.png / icon-512.png / apple-touch-icon.png / README.md
-3. リポジトリの「Settings」→「Pages」
-   - Source：Deploy from a branch
-   - Branch：main ／ (root) → Save
-4. 1〜2分後に `https://reon-00.github.io/sf6-combo/` で開けるようになる（リポジトリ名に合わせて変わる）
-
 ## iPhoneでアプリにする
 
 1. Safariで上のURLを開く
