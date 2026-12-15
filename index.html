@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>コンボ帳</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="コンボ帳">
+<meta name="theme-color" content="#ff2e88">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1c0a22;--card:#2a1232;--card2:#3a1a44;--line:#45224f;--ink:#f7eef9;--mute:#bfa6c8;--pink:#ff2e88;--onacc:#1c0a22;--lilac:#c9a2ff;--sp:#4a1d4f;--spink:#ffd1e6;--od:#ffb13d;--sa:#4fe3d6;--red:#ff5a5a}
+:root[data-pal=dark]{--bg:#121214;--card:#1c1c20;--card2:#29292f;--line:#34343b;--ink:#f2f2f4;--mute:#a2a2ab;--pink:#ececf0;--onacc:#121214;--lilac:#b9a6ff;--sp:#33333a;--spink:#ffffff}
+:root[data-pal=light]{color-scheme:light;--bg:#f4f4f6;--card:#ffffff;--card2:#ebebef;--line:#dadae0;--ink:#16161a;--mute:#696972;--pink:#16161a;--onacc:#ffffff;--lilac:#6a4bd6;--sp:#e2e2e8;--spink:#16161a;--od:#e8920c;--sa:#119c90;--red:#c62828}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+:focus-visible{outline:2px solid var(--sa);outline-offset:2px}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 1px 0 var(--line)}
+header{background:var(--pink);color:var(--onacc);padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+.hd{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.ib{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:color-mix(in srgb,var(--onacc) 14%,transparent);display:grid;place-items:center;color:var(--onacc)}
+.ib svg{width:22px;height:22px}
+header h1{flex:1;font:400 clamp(18px,5.4vw,24px)/1.1 "Dela Gothic One",sans-serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vt{flex:none;height:34px;border-radius:999px;border:2px solid var(--onacc);background:none;color:var(--onacc);font-size:12px;font-weight:700;padding:0 8px}
+.fl{max-width:760px;margin:0 auto;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fl input{grid-column:1/-1;padding:9px 12px}
+.fl select{padding-block:9px;font-weight:700}
+.fl .one{grid-column:1/-1}
+.cname{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:2px 0}
+.cname b{font:400 24px/1.1 "Dela Gothic One",sans-serif}
+.bd{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:hsl(var(--h) 55% 42%)}
+.cname .bd{width:40px;height:40px;font-size:18px}
+</style>
+<div class="top">
+<header><div class="hd">
+  <button type="button" class="ib" id="burger" aria-label="キャラ一覧とメニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <h1 id="title">コンボ帳</h1>
+  <button type="button" class="vt" id="viewBtn"></button>
+  <button type="button" class="ib" id="homeBtn" aria-label="ホーム"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+</div></header>
+<div class="fl" id="fl">
+  <div class="cname" id="cname"></div>
+  <input id="q" type="search" placeholder="技名・メモで検索" autocomplete="off">
+  <select id="tagSel" class="one" aria-label="タグで絞り込み"></select>
+</div>
+</div>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:4px 10px 120px}
+.cnt{font-size:13px;color:var(--mute);margin:6px 2px 8px;display:flex;justify-content:space-between;gap:8px}
+.cnt button{border:0;background:none;color:var(--pink);font-weight:700;font-size:13px;padding:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 12px;margin-bottom:8px}
+.ch{display:flex;gap:6px;align-items:flex-start}
+.route{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:5px 3px;line-height:1.15}
+.m{padding:5px 8px;border-radius:8px;background:var(--card2);font-size:15px;display:inline-flex;flex-direction:column;align-items:flex-start;border:0}
+.m b{font-weight:700}
+.m i{font-style:normal;font-size:12px;font-weight:700;opacity:.8;margin-top:2px;letter-spacing:.01em}
+.m.sp{background:var(--sp);color:var(--spink)}
+.m.rush{background:var(--pink);color:var(--onacc)}
+.m.od{background:var(--od);color:#2a1300}
+.m.st{background:var(--lilac);color:var(--bg)}
+.m.sa{background:var(--sa);color:var(--bg)}
+.m.x{background:none;border:1px dashed var(--mute);color:var(--mute)}
+.ar{color:var(--mute);font-size:11px}
+.fav{flex:none;width:40px;height:40px;border:0;background:none;font-size:22px;line-height:1;color:var(--line);margin:-6px -4px 0 0}
+.fav[aria-pressed=true]{color:var(--pink)}
+.more{flex:none;width:36px;height:40px;border:0;background:none;color:var(--mute);font-size:20px;line-height:1;margin:-6px -6px 0 -6px;letter-spacing:1px}
+.home h2,.help h2{font:400 20px/1.2 "Dela Gothic One",sans-serif;margin:22px 2px 10px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:10px}
+.hero b{font:400 26px/1.1 "Dela Gothic One",sans-serif;display:block}
+.hero p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:8px}
+.grid button .nm{display:flex;align-items:center;gap:8px}
+.grid button .bd{width:28px;height:28px;font-size:13px}
+.grid button{min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px;font-weight:700;font-size:15px;line-height:1.2}
+.grid button small{font-size:12px;font-weight:700;color:var(--mute)}
+.grid button.has{border-color:var(--pink)}
+.grid button.has small{color:var(--pink)}
+.tools{display:grid;gap:8px}
+.tools .btn{min-height:52px;justify-content:flex-start;padding-inline:16px;font-size:15px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw button{border-radius:14px;border:2px solid var(--line);background:none;padding:6px;font-size:12px;font-weight:700;display:grid;gap:5px;justify-items:center;color:var(--ink)}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.sw i{display:block;width:100%;height:30px;border-radius:9px}
+.help p,.help li{font-size:15px}
+.help ul{padding-left:20px;margin:6px 0}
+.help pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;line-height:1.55;overflow-x:auto;white-space:pre;margin:0}
+.rules{display:grid;gap:6px}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.rules code{font-size:14px;font-weight:700;color:var(--pink);overflow-wrap:anywhere}
+.rules span{font-size:14px;color:var(--mute)}
+.cpbar{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tg{border:0;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--line);color:var(--ink);min-height:26px}
+.tg.k{background:var(--lilac);color:var(--bg)}
+.tg.u{background:none;border:1px solid var(--lilac);color:var(--lilac)}
+.tg.lk{background:none;color:var(--mute);display:inline-flex;align-items:center;gap:3px;padding-inline:2px}
+.tg.lk svg{width:13px;height:13px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.btn{min-height:40px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.btn.pri{background:var(--pink);border-color:var(--pink);color:var(--onacc)}
+.btn.del{color:var(--red)}
+.btn.sm{min-height:34px;padding:3px 10px;font-size:13px}
+.btn[disabled]{opacity:.4}
+.btn svg{width:16px;height:16px}
+.empty{color:var(--mute);text-align:center;padding:36px 8px}
+.empty .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:6;height:56px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--pink);color:var(--onacc);font-weight:700;font-size:16px;display:flex;align-items:center;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.fab svg{width:22px;height:22px}
+.legend{display:flex;flex-wrap:wrap;gap:5px;margin:18px 2px 0;font-size:12px;color:var(--mute);align-items:center}
+.legend .m{font-size:11px;padding:3px 6px}
+footer{color:var(--mute);font-size:12px;padding:14px 2px}
+</style>
+<main id="main">
+  <div id="viewArea"></div>
+  <div id="charArea">
+  <div class="cnt"><span id="cntTxt"></span><button type="button" id="clearF" hidden>絞り込みを解除</button></div>
+  <div id="list"></div>
+  <div class="legend">色：<span class="m sp">必殺技</span><span class="m st">強化技</span><span class="m od">OD</span><span class="m rush">ラッシュ</span><span class="m sa">SA</span>／タグ：<span class="tg">自動</span><span class="tg u">手動</span></div>
+  </div>
+  <footer><span id="saveInfo"></span><br>ジュリの初期データは YouTube動画『【MR2100↑が教える】これ1本ですべてがわかる！ジュリの実用コンボ完全解説【永久保存版】』のまとめ。</footer>
+</main>
+<button type="button" class="fab" id="fab" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>コンボ追加</button>
+
+<style>
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:0;width:min(640px,calc(100vw - 20px));max-height:calc(100dvh - 30px)}
+dialog::backdrop{background:rgba(10,0,14,.72)}
+@media (max-width:640px){#dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:0}}
+.dlg{padding:14px 14px 0;padding-top:max(14px,env(safe-area-inset-top));display:grid;gap:12px;min-height:100%;align-content:start}
+.dh{display:flex;align-items:center;gap:8px}
+.dh h4{flex:1;font:400 20px/1.2 "Dela Gothic One",sans-serif;margin:0}
+.dh .x{width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--mute)}
+.dlg label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chk{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:15px!important}
+.chk input{width:22px;height:22px}
+.foot{position:sticky;bottom:0;background:var(--bg);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:10px 0;padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:4px}
+.foot .btn{flex:1 1 0;min-height:46px}
+.dlg textarea{min-height:64px;resize:vertical}
+.dlg pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;line-height:1.5;overflow-x:auto;margin:0;white-space:pre}
+.hint{font-size:13px;color:var(--mute);margin:0}
+.err{color:var(--red);font-size:14px;margin:0}
+.clist{display:grid;gap:6px}
+.ci{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.ci b{flex:1 1 100px}
+.ci small{color:var(--mute);font-size:13px;flex:1 1 100%}
+.ci .tag{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--line)}
+.mvcat{font-size:13px;color:var(--lilac);font-weight:700;margin:6px 0 -2px}
+/* builder */
+.bprev{position:sticky;top:0;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:4px 3px;align-items:center;min-height:52px}
+.bprev .m{cursor:pointer}
+.bprev .ph{color:var(--mute);font-size:14px}
+.bctl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.bctl button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-size:13px;font-weight:700;padding:0 2px}
+.bctl button[aria-pressed=true]{background:var(--od);border-color:var(--od);color:#2a1300}
+.seg{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.pal button{min-height:50px;border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:4px;font-size:14px;font-weight:700;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pal button small{font-size:10.5px;font-weight:400;opacity:.75;margin-top:2px}
+.pal .sp{background:var(--sp);color:var(--spink)}.pal .sa{background:var(--sa);color:var(--bg)}.pal .rush{background:var(--pink);color:var(--onacc)}.pal .aux{background:none;border-style:dashed}
+.tagEd{display:flex;flex-wrap:wrap;gap:6px}
+.tagEd .tg{min-height:34px;padding:4px 12px;font-size:13px}
+.tagEd .tg.on{text-decoration:none;background:var(--lilac);color:var(--bg);border-color:var(--lilac)}
+.tagEd .tg.offt{background:none;border:1px dashed var(--line);color:var(--mute);text-decoration:line-through}
+.tagEd .tg.pick{text-decoration:none;color:var(--ink)}
+.addt{display:flex;gap:6px}
+.addt input{flex:1}
+/* drawer */
+#drawer{margin:0;height:100dvh;max-height:100dvh;width:min(340px,86vw);border-radius:0 18px 18px 0;border-left:0}
+.drw{display:flex;flex-direction:column;height:100%;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));gap:10px}
+.drw .dh h4{font-size:22px}
+.dl{flex:1;overflow-y:auto;display:grid;gap:2px;align-content:start;margin:0 -4px;padding:0 4px}
+.dl button{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 12px;border-radius:12px;border:0;background:none;text-align:left;font-size:16px;font-weight:700}
+.dl button span{flex:1}
+.dl button small{color:var(--mute);font-weight:400;font-size:13px}
+.dl button[aria-current=true]{background:var(--pink);color:var(--onacc)}
+.dl button[aria-current=true] small{color:inherit;opacity:.8}
+.dl svg{width:14px;height:14px;opacity:.7}
+.dfoot{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dfoot .btn{min-height:44px}
+</style>
+<style>
+#upd{position:fixed;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));z-index:20;min-height:52px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.note2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.6}
+.note2 b{display:block;font-size:15px;margin-bottom:2px}
+.note2 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note2.warn{border-color:var(--od)}
+</style>
+<button type="button" id="upd" hidden>新しいバージョンがあります（タップで更新）</button>
+<dialog id="dlg"><form class="dlg" id="dlgBody" method="dialog"></form></dialog>
+<dialog id="drawer"><div class="drw">
+  <div class="dh"><h4>キャラ一覧</h4><button type="button" class="x" id="drClose" aria-label="閉じる">×</button></div>
+  <input id="drq" type="search" placeholder="キャラを探す" autocomplete="off">
+  <div class="dl" id="drList"></div>
+  <div class="dfoot"><button type="button" class="btn" id="drHome">ホーム</button><button type="button" class="btn" id="drHelp">インポートの書き方</button><button type="button" class="btn" id="drMoves">技リスト</button><button type="button" class="btn" id="drSet">キャラ設定</button><button type="button" class="btn" id="drManage">キャラの追加・削除</button><button type="button" class="btn" id="drImport">インポート</button></div>
+</div></dialog>
+
+<script type="application/json" id="seed">[{"chapters":[],"hi":[],"id":"c01","moves":[],"name":"リュウ","order":1,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c02","moves":[],"name":"ルーク","order":2,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c03","moves":[],"name":"ジェイミー","order":3,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c04","moves":[],"name":"春麗","order":4,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c05","moves":[],"name":"ガイル","order":5,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c06","moves":[],"name":"キンバリー","order":6,"stockMax":3,"stockName":""},{"combos":[{"fav":false,"id":"z3b74v","k":"","n":"締め後はラッシュ立中Pが重なるが、投げは埋まらない。","off":[],"r":"屈小P×3 → 強天穿輪","tags":[]},{"fav":false,"id":"8hppv1","k":"","n":"締め後はラッシュ立中Pが重なるが、投げは埋まらない。","off":[],"r":"小足 → 屈小P×2 → 強天穿輪","tags":[]},{"fav":false,"id":"zf9aq9","k":"","n":"相手の連携への暴れで屈小Pがスカりそうな時に有効。 締め後はラッシュ立中Pが重なるが、投げは埋まらない。","off":[],"r":"小足 → 立小P → 立小K → 強天穿輪","tags":[]},{"fav":false,"id":"i0elg5","k":"","n":"強よりダメージが240下がる代わりに、ラッシュから投げが埋まる。","off":[],"r":"屈小P×3 → 弱天穿輪","tags":["起き攻め"]},{"fav":false,"id":"wwts0c","k":"","n":"風破ストック+1。前ステから起き攻め可（その場受け身時はシミーが遅らせグラップに吸われる点に注意）。","off":[],"r":"屈小P×3 → 中風破刃","tags":["起き攻め"]},{"fav":false,"id":"vq6gny","k":"","n":"風破ストック+1。前ステから起き攻め可（その場受け身時はシミーが遅らせグラップに吸われる点に注意）。","off":[],"r":"小足 → 屈小P×2 → 中風破刃","tags":["起き攻め"]},{"fav":false,"id":"0mtsxp","k":"0","n":"ラッシュ立中P埋まり（投げ不可）。ストック温存向き。","off":[],"r":"小P×2 → OD風破刃 → 前中P → 強天穿輪","tags":[]},{"fav":false,"id":"6phzfd","k":"0","n":"運び優秀。ラッシュから打撃・投げ両方が埋まり、前ステから打撃も重なる。","off":[],"r":"小P×2 → OD風破刃 → 前中P → 強化五黄殺","tags":[]},{"fav":false,"id":"f8mwt9","k":"0","n":"カウンター時。","off":[],"r":"小P → 屈中P → OD風破刃 → …","tags":[]},{"fav":false,"id":"yv4e6r","k":"1+","n":"少し遅らせ前ステ→少し歩き立中Pで打撃・投げ・シミー可（難しければ前ステ2回で+1F）。","off":[],"r":"小P×3 → OD風破刃 → 前中P → 強化五黄殺 → 暗剣殺","tags":[]},{"fav":false,"id":"ur36kf","k":"0-2","n":"ストック1以上ならSA1後にK長押しで火力アップ。","off":[],"r":"小P×3 → CDR立小P → 屈大P → CDR前大P → 立中Pタゲコン → SA1","tags":[]},{"fav":false,"id":"0fbz3m","k":"3","n":"五黄殺だけコマンド入力、後はKを「強→弱→中」の順に押すだけで派生。最後を前中Pにすると約10伸びるが難しいので中足推奨。","off":[],"r":"小P×3 → CDR立小P → 屈大P → CDR屈大P → 立中P → 屈中P → 五黄殺 → 歳破衝 → 暗剣殺 → 中足 → SA1","tags":[]},{"fav":false,"id":"2j35wh","k":"0","n":"","off":[],"r":"小P×3 → CDR → 立小P → 屈大P → CDR前大P → 屈中P → 五黄殺 → SA3","tags":[]},{"fav":false,"id":"o20q14","k":"1","n":"","off":[],"r":"小P×3 → CDR → 立小P → 屈大P → CDR前大P → 屈中P → 強化五黄殺(2段目) → SA3","tags":[]},{"fav":false,"id":"9z5dz5","k":"2","n":"","off":[],"r":"小P×3 → CDR → 立小P → 屈大P → CDR前大P → 屈中P → 強化五黄殺 → 暗剣殺 → SA3","tags":[]},{"fav":false,"id":"28p0j3","k":"3","n":"","off":[],"r":"小P×3 → CDR → 立小P → 屈大P → CDR → 屈大P → 立中P → 屈中P → 強化五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 五黄殺 → SA3","tags":[]},{"fav":false,"id":"kmivgz","k":"","n":"ジュリで一番使う基本コンボ。前ステから打撃・投げ・少し歩きシミー可（その場起き上がりには垂直ジャンプや最速後ろ下がりでシミー）。近いとガード時に確反なので先端当てを意識。","off":[],"r":"中足 or 立大P → 中風破刃","tags":[]},{"fav":false,"id":"e2pycy","k":"0","n":"前ステ起き攻め。 始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"scne42","k":"1","n":"中風破刃と同じ起き攻め状況で、火力・運びアップ。 始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → 強化五黄殺","tags":[]},{"fav":false,"id":"dkv9cp","k":"2-3","n":"少し遅らせ前ステ→少し歩きで起き攻め。 始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → 強化五黄殺 → 暗剣殺","tags":[]},{"fav":false,"id":"ywere6","k":"0-2","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中Pタゲコン → SA1(長押し)","tags":[]},{"fav":false,"id":"hc7xm9","k":"3","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → 歳破衝 → 暗剣殺 → 中足 → SA1","tags":[]},{"fav":false,"id":"2xjhla","k":"0-1","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → SA3","tags":[]},{"fav":false,"id":"obejyf","k":"2","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中P → 屈中P → 強化五黄殺 → 暗剣殺 → SA3","tags":[]},{"fav":false,"id":"lleol2","k":"3","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中P → 屈中P → 強化五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 五黄殺 → SA3","tags":[]},{"fav":false,"id":"oixeax","k":"","n":"ガード時。距離が離れて確反なし。","off":[],"r":"前大P → 弱風破刃","tags":["ヒット確認"]},{"fav":false,"id":"s1lr4y","k":"0","n":"ヒット時。","off":[],"r":"前大P → OD風破刃 → 引き大K → 強天穿輪","tags":["ヒット確認"]},{"fav":false,"id":"belyn6","k":"1+","n":"ヒット時。","off":[],"r":"前大P → OD風破刃 → 引き大K → 五黄殺 → 暗剣殺","tags":["ヒット確認"]},{"fav":false,"id":"0mt0fa","k":"2+","n":"ヒット時。起き攻め可。","off":[],"r":"中・大攻撃 → 五黄殺 → 暗剣殺","tags":["ヒット確認"]},{"fav":false,"id":"16lni4","k":"2+","n":"ガード時。-3Fで確反なし、Dゲージ回収。","off":[],"r":"中・大攻撃 → 五黄殺 → 歳破衝","tags":["ヒット確認"]},{"fav":false,"id":"xyq2w0","k":"3","n":"ガード時は歳破衝止めで確反なし。","off":[],"r":"中足・大P・前大P → 五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 中風破刃","tags":[]},{"fav":false,"id":"irgc86","k":"","n":"ガード時は歳破衝。","off":[],"r":"五黄殺 → 暗剣殺","tags":[]},{"fav":false,"id":"znxcux","k":"","n":"ヒット確認できれば。補正がなく高火力。","off":[],"r":"五黄殺 → SA3","tags":[]},{"fav":false,"id":"g3nl2m","k":"","n":"基本。前ステ少し歩きで起き攻め。","off":[],"r":"立中P → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"roocum","k":"0","n":"強天穿輪締めはストック1保持、五黄殺締めは運びが長く前ステ打撃が重なる。","off":[],"r":"立中P → 屈中P → OD風破刃 → 前中P → 強天穿輪 or 五黄殺","tags":["画面中央"]},{"fav":false,"id":"mr7ih8","k":"1","n":"","off":[],"r":"立中P → 屈中P → OD風破刃 → 前中P → 五黄殺","tags":["画面中央"]},{"fav":false,"id":"vnwhqb","k":"2","n":"","off":[],"r":"立中P → 屈中P → OD風破刃 → 前中P → 五黄殺 → 暗剣殺","tags":["画面中央"]},{"fav":false,"id":"mcslri","k":"3","n":"","off":[],"r":"立中P → 屈中P → OD風破刃 → 前中P → 五黄殺 → 歳破衝 → 暗剣殺 → 中風破刃","tags":["画面中央"]},{"fav":false,"id":"ibt197","k":"0","n":"前ステ+5F・シミー不可。","off":[],"r":"立中P → 屈中P → OD風破刃 → 引き大K → 強天穿輪","tags":["画面端"]},{"fav":false,"id":"hebfsb","k":"1+","n":"中風破刃〆で+6Fとなり、一部キャラのSA1詐欺が可能。","off":[],"r":"立中P → 屈中P → OD風破刃 → 引き大K → 五黄殺 → 暗剣殺","tags":["画面端"]},{"fav":false,"id":"rpntan","k":"","n":"以降は立中P始動と同様にOD風破刃やCDRへ。","off":[],"r":"J中K or J大K → 立中P → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"91nn6t","k":"","n":"弾・コマ投げを飛んだ時（パニカン確定）。","off":[],"r":"ジャンプ攻撃 → 屈大P or 前大P → …","tags":[]},{"fav":false,"id":"5vsoti","k":"","n":"基本。 ガード時+6F。最速投げはスカるので1〜2F遅らせる。","off":[],"r":"DR立中P → 屈大P → OD風破刃 → 引き大K → 五黄殺","tags":[]},{"fav":false,"id":"bdyri1","k":"","n":"ヒット確認時（またはCDRルートへ）。 ガード時+6F。最速投げはスカるので1〜2F遅らせる。","off":[],"r":"DR立中P → 屈大P → …","tags":[]},{"fav":false,"id":"hqqkgt","k":"","n":"近め。","off":[],"r":"DR立中K → 立中P → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"etwav9","k":"","n":"遠め。","off":[],"r":"DR立中K → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"nfgogb","k":"","n":"カウンター時。","off":[],"r":"DR立中K → 屈大P → OD風破刃 → 引き大K → 五黄殺","tags":[]},{"fav":false,"id":"8ogfxy","k":"0","n":"溜め重視。","off":[],"r":"前ステップ → 屈強P → 強風破刃 → 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"rdvkz0","k":"0","n":"火力重視。","off":[],"r":"前大P → ノーマル暗剣殺 → 立小K → 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"yuspdo","k":"1-2","n":"","off":[],"r":"前大P → 暗剣殺 → 前中P → 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"5fsf7f","k":"3","n":"","off":[],"r":"前大P → 五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 中風破刃","tags":["パニカン"]},{"fav":false,"id":"bo99lq","k":"","n":"ストック0は強天穿輪 or 五黄殺、1以上は暗剣殺まで。","off":[],"r":"前大P → OD風破刃 → 引き大K → 五黄殺(→ 暗剣殺)","tags":["パニカン"]},{"fav":false,"id":"0rcb1t","k":"","n":"基本。","off":[],"r":"屈大P → 中風破刃 → 強天穿輪","tags":["パニカン","壁ドン"]},{"fav":false,"id":"6918bn","k":"","n":"壁が遠い時。","off":[],"r":"立大P → 強風破刃 → 強天穿輪","tags":["パニカン","壁ドン"]},{"fav":false,"id":"aodrqn","k":"0","n":"ストック0最大。ノーマル暗剣殺から強天穿輪が繋がる。","off":[],"r":"屈大P → 五黄殺 → 強天穿輪","tags":["パニカン","壁ドン"]},{"fav":false,"id":"xfhww7","k":"","n":"リーサル。","off":[],"r":"前大P → OD暗剣殺 → DR屈大P → CDR引き大K → 五黄殺 → SA1 or SA3","tags":["パニカン","壁ドン"]},{"fav":false,"id":"jg0ew3","k":"","n":"相手の投げ読みで機能。OD疾空閃からの派生を少し遅らせて蹴り上げを高くするのがコツ。SA1後は前ステ→生ラッシュ立中Pが重なり、画面端まで運べる。","off":[],"r":"J中P → OD疾空閃 → 五黄殺 → SA1","tags":["逆択"]},{"fav":false,"id":"8uuyt8","k":"","n":"前大Pが間に合いにくければ DR屈大P 始動でもOK（ダメージ-100）。","off":[],"r":"DR前大P → 屈大P → OD風破刃 → 引き大K → 強天穿輪 or 五黄殺(→ 暗剣殺)","tags":["パニカン"]},{"fav":false,"id":"hicgod","k":"0-1","n":"リーサル。","off":[],"r":"DR前大P → 屈大P → CDR前大P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → SA3","tags":["パニカン"]},{"fav":false,"id":"440z1s","k":"2","n":"リーサル。","off":[],"r":"DR前大P → 屈大P → CDR前大P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → 暗剣殺 → SA3","tags":["パニカン"]},{"fav":false,"id":"7l3lgo","k":"3","n":"リーサル。","off":[],"r":"DR前大P → 屈大P → CDR前大P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 五黄殺 → SA3","tags":["パニカン"]},{"fav":false,"id":"tg3i63","k":"","n":"基本。","off":[],"r":"立中P → 立大P → OD風破刃 → 引き大K → 強天穿輪 or 五黄殺(→ 暗剣殺)","tags":["パニカン"]},{"fav":false,"id":"cs09r6","k":"","n":"リーサル。キャンセルラッシュ共通ルートへ。","off":[],"r":"立中P → 立大P → CDR屈大P → …","tags":["パニカン"]},{"fav":false,"id":"td4yne","k":"","n":"リーサル時は 屈中P → 前中P → CDR屈大P → … でSA3へ。","off":[],"r":"屈中P → 前中P → OD風破刃 → 引き大K → 五黄殺 → 暗剣殺","tags":["パニカン"]},{"fav":false,"id":"0hausy","k":"","n":"遠いとスカるので注意。","off":[],"r":"立大K → 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"z812nq","k":"","n":"遠くても繋がる。","off":[],"r":"立大K → SA1","tags":["パニカン"]}],"hi":["五黄殺","暗剣殺","歳破衝"],"id":"juri","moves":[{"a":"","c":"→↓↘P","cat":"必殺技","d":"","id":"m0","n":"天穿輪"},{"a":"","c":"↓↙←K","cat":"必殺技","d":"","id":"m1","n":"風破刃"},{"a":"","c":"↓↘→弱K","cat":"必殺技","d":"弱K","id":"m2","n":"歳破衝"},{"a":"","c":"↓↘→中K","cat":"必殺技","d":"中K","id":"m3","n":"暗剣殺"},{"a":"","c":"↓↘→強K","cat":"必殺技","d":"強K","id":"m4","n":"五黄殺"},{"a":"","c":"J↓↙←K","cat":"必殺技","d":"","id":"m5","n":"疾空閃"},{"a":"","c":"疾空閃中にK","cat":"必殺技","d":"","id":"m6","n":"死連閃"},{"a":"狂背掌","c":"→中P","cat":"特殊技","d":"","id":"m7","n":"前中P"},{"a":"殲廻脚","c":"→中K","cat":"特殊技","d":"","id":"m8","n":"前中K"},{"a":"連剋脚","c":"→強P","cat":"特殊技","d":"","id":"m9","n":"前大P"},{"a":"鉤鎌斬","c":"←強K","cat":"特殊技","d":"","id":"m10","n":"引き大K"},{"a":"死紋蹴","c":"中P→←強P→強P","cat":"特殊技","d":"","id":"m11","n":"立中Pタゲコン"},{"a":"殺界風破斬","c":"↓↘→↓↘→弱K","cat":"SA","d":"","id":"m12","n":"SA1"},{"a":"風水エンジン","c":"↓↙←↓↙←中P","cat":"SA","d":"","id":"m13","n":"SA2"},{"a":"回旋断界落","c":"↓↙←↓↙←強K","cat":"SA","d":"","id":"m14","n":"SA3"}],"name":"ジュリ","order":7,"stockMax":3,"stockName":"風破ストック"},{"chapters":[],"hi":[],"id":"c08","moves":[],"name":"ケン","order":8,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c09","moves":[],"name":"ブランカ","order":9,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c10","moves":[],"name":"ダルシム","order":10,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c11","moves":[],"name":"E.本田","order":11,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c12","moves":[],"name":"ディージェイ","order":12,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c13","moves":[],"name":"マノン","order":13,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c14","moves":[],"name":"マリーザ","order":14,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c15","moves":[],"name":"JP","order":15,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c16","moves":[],"name":"ザンギエフ","order":16,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c17","moves":[],"name":"リリー","order":17,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c18","moves":[],"name":"キャミィ","order":18,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c19","moves":[],"name":"ラシード","order":19,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c20","moves":[],"name":"A.K.I.","order":20,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c21","moves":[],"name":"エド","order":21,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c22","moves":[],"name":"豪鬼","order":22,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c23","moves":[],"name":"ベガ","order":23,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c24","moves":[],"name":"テリー","order":24,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c25","moves":[],"name":"舞","order":25,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c26","moves":[],"name":"エレナ","order":26,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c27","moves":[],"name":"サガット","order":27,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c28","moves":[],"name":"C.ヴァイパー","order":28,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c29","moves":[],"name":"アレックス","order":29,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c30","moves":[],"name":"イングリッド","order":30,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c31","moves":[],"name":"ヤスミン","order":31,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c32","moves":[],"name":"アルジュン","order":32,"stockMax":3,"stockName":""},{"combos":[],"hi":[],"id":"c33","moves":[],"name":"ティファ","order":33,"stockMax":3,"stockName":""},{"combos":[],"hi":[],"id":"c34","moves":[],"name":"ボシュ","order":34,"stockMax":3,"stockName":""}]</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const IC={lock:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',open:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>',plus:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',edit:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',del:'<svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'};
+const CATS=['必殺技','特殊技','SA','その他'];
+
+/* ---------- 文字列処理 ---------- */
+const normRoute=r=>String(r).split(/(\{[^}]*\})/).map((p,i)=>i%2?p:p.replace(/\s*(?:→|->|＞|>)\s*/g,' → ').replace(/\(\s*→\s*/g,'(→ ')).join('').trim();
+function split(r){const o=[];let d=0,cur='';r=String(r||'');for(let i=0;i<r.length;i++){const ch=r[i];if('(（{'.includes(ch))d++;if(')）}'.includes(ch))d--;if(!d&&r.startsWith(' → ',i)){o.push(cur);cur='';i+=2;continue}cur+=ch}o.push(cur);return o.map(s=>s.trim()).filter(Boolean).flatMap(t=>{const m=t.match(/^(CDR|DR)(\S.*)$/);return m?[m[1],m[2]]:[t]})}
+const strip=t=>t.replace(/\{.*?\}/g,'').replace(/[（(].*?[)）]/g,'').trim();
+const PRE=/^(強化|ノーマル|弱|中|強|OD|EX)/;
+const bare=t=>strip(t).replace(/×\d+/,'').replace(PRE,'');
+
+/* ---------- コマンド変換 ---------- */
+const GL={CDR:'中P中K',DR:'中P中K→→',前ステップ:'→→',前ステ:'→→',インパクト:'強P強K',小足:'↓弱K',中足:'↓中K',大足:'↓強K'};
+const DIR={J:'J',屈:'↓',立:'',近:'',遠:'',前:'→',引き:'←',引:'←'};
+const STR={小:'弱',弱:'弱',中:'中',大:'強',強:'強'};
+const mvOf=(c,n)=>(c.moves||[]).find(m=>m.n===n||(m.a&&m.a===n))||null;
+function one(c,t,prev){
+  const ex=t.match(/\{(.*?)\}/);if(ex)return ex[1];
+  let x=strip(t);const r=(x.match(/×\d+/)||[''])[0];x=x.replace(/×\d+/,'');
+  const h=/長押し/.test(t)?' 長押し':'';
+  const pv=mvOf(c,prev);
+  let v=mvOf(c,x);if(v){if(v.d&&pv&&pv.d)return '派生 '+v.d;return v.c+r+h}
+  if(GL[x])return GL[x]+r+h;
+  let m=x.match(/^(J|屈|立|近|遠|前|引き|引)?(小|中|大|弱|強)(P|K)$/);
+  if(m)return DIR[m[1]||'立']+STR[m[2]]+m[3]+r;
+  m=x.match(/^(強化|ノーマル|弱|中|強|OD|EX)?(.+)$/);const p=m[1]||'';v=mvOf(c,m[2]);
+  if(!v)return '';
+  if(v.d&&p!=='OD'&&p!=='EX'&&pv&&pv.d)return '派生 '+v.d;
+  let f=v.c;
+  if(p==='OD'||p==='EX')f=f.replace(/(弱|中|強)?([PK])$/,'$2$2');
+  else if(/^[弱中強]$/.test(p))f=f.replace(/(弱|中|強)?([PK])$/,p+'$2');
+  return f+h;
+}
+function toks(c,r){let prev='';return split(r).map(t=>{const cm=t.split(' or ').map(u=>one(c,u,prev)).filter(Boolean).join(' / ');prev=bare(t);return[t.replace(/\{.*?\}/g,''),cm]})}
+function cls(c,t){const s=strip(t),b=bare(t),mv=mvOf(c,b);
+  if(/^(CDR|DR)$/.test(s))return 'rush';if(/^SA\d/.test(s)||(mv&&mv.cat==='SA'))return 'sa';if(/^(OD|EX)/.test(s))return 'od';
+  if((c.hi||[]).some(h=>s.includes(h)))return 'st';if(mv&&mv.cat==='必殺技')return 'sp';
+  if(s==='…'||s==='始動技'||s==='...')return 'x';return ''}
+const ks=(k,max)=>{if(!k)return null;let m;const all=[...Array(max+1).keys()];
+  if(m=k.match(/^(\d)\+$/))return all.filter(n=>n>=+m[1]);if(m=k.match(/^(\d)\s*[-〜~]\s*(\d)$/))return all.filter(n=>n>=+m[1]&&n<=+m[2]);if(/^\d$/.test(k))return[+k];return null};
+const kl=(c,k)=>{const n=c.stockName?'ストック':'';return /\+$/.test(k)?n+k[0]+'以上':/^\d/.test(k)?n+k.replace(/[-~]/,'〜'):k};
+
+/* ---------- 自動タグ ---------- */
+const KIND_TAGS=['ノーゲージ','OD','CDR','生ラッシュ','SA1','SA2','SA3','ストック1','ストック2','ストック3'];
+const TAGCAT=[['ゲージ（自動）',['ノーゲージ','OD','CDR','生ラッシュ']],['SA（自動）',['SA1','SA2','SA3']],['始動（自動）',['小技始動','中攻撃始動','大攻撃始動','必殺技始動','ジャンプ始動','生ラッシュ始動']],['ストック',['ストック1','ストック2','ストック3']],['状況',['画面端','画面中央','パニカン','壁ドン','ヒット確認','起き攻め','確反','対空','逆択']]];
+const ALLTAGS=TAGCAT.flatMap(x=>x[1]),PICK=['ストック','状況'];
+const OLDTAG={インパクト:'パニカン',シミー後:'パニカン',投げ抜け狩り:'パニカン',ストック貯め:'起き攻め'};
+function starterOf(r){const t=split(r);if(!t.length)return '';const f=t[0];
+  if(f==='DR')return '生ラッシュ始動';
+  const s=strip(f).replace(/×\d+/,'').split(' or ')[0].split('・')[0];
+  if(/^(J|ジャンプ)/.test(s))return 'ジャンプ始動';
+  if(/^(屈|立|近|遠)?(小|弱)[PK]$|^小足$/.test(s))return '小技始動';
+  if(/^(屈|立|近|遠|前|引き|引)?中[PK]$|^中足$/.test(s))return '中攻撃始動';
+  if(/^(屈|立|近|遠|前|引き|引)?(大|強)[PK]$|^大足$/.test(s))return '大攻撃始動';
+  return curMoveCat&&curMoveCat(s)==='必殺技'?'必殺技始動':''}
+let curMoveCat=null;
+function autoTags(c,r,k){
+  const t=split(r),o=[];
+  const cdr=t.includes('CDR'),dr=t.includes('DR'),od=t.some(u=>/(^|\s)(OD|EX)/.test(u));
+  const sas=new Set();t.forEach(u=>u.split(' or ').forEach(v=>{const s=strip(v).replace(/×\d+/,'');let m=s.match(/^SA(\d)/);if(m){sas.add('SA'+m[1]);return}const mv=mvOf(c,bare(v));if(mv&&mv.cat==='SA'){m=mv.n.match(/^SA(\d)/);sas.add(m?'SA'+m[1]:mv.n)}}));
+  if(!cdr&&!dr&&!od&&!sas.size)o.push('ノーゲージ');
+  if(od)o.push('OD');if(cdr)o.push('CDR');if(dr)o.push('生ラッシュ');
+  o.push(...sas);
+  const sk=ks(k||'',c.stockMax||3);if(sk)for(const n of sk)if(n>=1&&n<=3)o.push('ストック'+n);
+  curMoveCat=n=>{const m=mvOf(c,n.replace(PRE,''));return m&&m.cat};const st=starterOf(r);if(st)o.push(st);
+  return o;
+}
+const tagsOf=(c,x)=>{const a=autoTags(c,x.r,x.k).filter(t=>!(x.off||[]).includes(t));for(const t of x.tags||[])if(ALLTAGS.includes(t)&&!a.includes(t))a.push(t);return a.sort((p,q)=>ALLTAGS.indexOf(p)-ALLTAGS.indexOf(q))};
+
+/* ---------- テキスト形式 ---------- */
+function newChar(name){return{id:uid(),name,order:Date.now(),stockName:'',stockMax:3,moves:[],hi:[],combos:[]}}
+function parseMoveLine(cat,rest){const m=rest.match(/^(.+?)\s*=\s*(.+?)(?:\s*\/\/\s*(.*))?$/);if(!m)return null;const[c,d]=m[2].split(/\s*\/\s*派生\s*/);return{id:uid(),cat,n:m[1].trim(),c:c.trim(),d:(d||'').trim(),a:(m[3]||'').trim()}}
+const HEAD=/^@(?!技[\s　]|強化[\s　]|強調[\s　]|キャラ[\s　])\s*(.+)$/;
+const headName=l=>{let m=l.match(/^@キャラ[\s　]+(.+)$/);if(m)return m[1].trim();m=l.match(HEAD);return m?m[1].trim():null};
+function parseMove(l){
+  let m=l.match(/^@技[\s　]+(必殺技|特殊技|SA|その他)[\s　]+(.+?)\s*[\[［](.+?)[\]］]\s*(?:\/\/\s*(.*))?$/);
+  if(!m){m=l.match(/^@技[\s　]+(必殺技|特殊技|SA|その他)[\s　]+(.+?)\s*=\s*(.+?)(?:\s*\/\/\s*(.*))?$/)}
+  if(!m)return null;const[c,d]=m[3].split(/\s*\/\s*派生\s*/);
+  return{id:uid(),cat:m[1],n:m[2].trim(),c:c.trim(),d:(d||'').trim(),a:(m[4]||'').trim()};
+}
+function parseCharText(txt){
+  const out=[],errs=[];let c=null;
+  String(txt).replace(/\r/g,'').split('\n').forEach((raw,i)=>{const l=raw.trim();if(!l)return;
+    if(l.startsWith('@技')){if(!c){errs.push(`${i+1}行目：先に「@キャラ名」の行が必要です`);return}const mv=parseMove(l);if(mv){const j=c.moves.findIndex(x=>x.n===mv.n);if(j>=0)c.moves[j]=mv;else c.moves.push(mv)}else errs.push(`${i+1}行目：技の書き方が違います（例：@技 必殺技 天穿輪[→↓↘P]）`);return}
+    let m=l.match(/^@(?:強化|強調)[\s　]+(.+)$/);if(m){if(c)c.hi=m[1].split(/[,、]/).map(s=>s.trim()).filter(Boolean);return}
+    const h=headName(l);if(h){c={name:h,moves:[],hi:[]};out.push(c);return}
+    errs.push(`${i+1}行目：読めない行です「${l.slice(0,20)}」`)});
+  return{out,errs};
+}
+function parseComboText(txt){
+  const out=[],errs=[];let c=null,last=null;
+  const pullTags=s=>{const tg=[];let tm;while(tm=s.match(/(?:^|\s+)#([^\s#]+)\s*$/)){tg.unshift(tm[1]);s=s.slice(0,tm.index)}return[s.trim(),tg]};
+  String(txt).replace(/\r/g,'').split('\n').forEach((raw,i)=>{const l=raw.trim();
+    if(!l){last=null;return}
+    if(l.startsWith('@技')){errs.push(`${i+1}行目：技はキャラインポートで登録してね`);return}
+    const h=headName(l);if(h){c={name:h,combos:[],line:i+1};out.push(c);last=null;return}
+    if(!c){errs.push(`${i+1}行目：先に「@キャラ名」の行が必要です`);return}
+    let m=l.match(/^\/\/\s*(.*)$/);if(m){if(last)last.n=(last.n?last.n+' ':'')+m[1].trim();return}
+    if(/^(#[^\s#]+\s*)+$/.test(l)){if(last){const[,tg]=pullTags(' '+l);const badT=tg.filter(t=>!ALLTAGS.includes(t));if(badT.length)errs.push(`${i+1}行目：使えないタグ「${badT.join('、')}」`);last.tags=[...new Set([...last.tags,...tg])]}return}
+    let[rest,tg]=pullTags(l.replace(/^[-・*]\s*/,''));
+    const p=rest.split(/\s*\/\/\s*/);const r=normRoute(p[0]);if(!r)return;
+    const badT=tg.filter(t=>!ALLTAGS.includes(t));if(badT.length)errs.push(`${i+1}行目：使えないタグ「${badT.join('、')}」`);
+    last={id:uid(),k:'',r,n:(p.slice(1).join(' // ')||'').trim(),tags:[...new Set(tg)],off:[],fav:false,line:i+1};c.combos.push(last)});
+  return{out,errs};
+}
+const FREE=new Set(['始動技','…','...','ジャンプ攻撃','中・大攻撃','中攻撃','大攻撃','通常技']);
+function unknownMoves(c,r){const bad=[];let prev='';for(const t of split(r)){for(const u of t.split(' or ')){const x=strip(u).replace(/×\d+/,'');if(FREE.has(x)||one(c,u,prev))continue;if(x.includes('・')&&x.split('・').every(p=>one(c,p,prev)))continue;bad.push(x)}prev=bare(t)}return bad}
+function charText(c){
+  const o=['@'+c.name];
+  for(const mv of c.moves||[])o.push('@技 '+mv.cat+' '+mv.n+'['+mv.c+(mv.d?' / 派生 '+mv.d:'')+']'+(mv.a?' // '+mv.a:''));
+  if(c.hi&&c.hi.length)o.push('@強化 '+c.hi.join(', '));
+  return o.join('\n')+'\n';
+}
+function comboText(c){
+  const o=['@'+c.name];
+  for(const x of c.combos){const tg=(x.tags||[]).filter(t=>ALLTAGS.includes(t));const sk=ks(x.k||'',c.stockMax||3);if(sk)for(const n of sk)if(n>=1&&n<=3&&!tg.includes('ストック'+n))tg.push('ストック'+n);
+    o.push(split(x.r).join(' > ')+(x.n?' // '+x.n:'')+tg.map(t=>' #'+t.replace(/\s/g,'_')).join(''),'')}
+  return o.join('\n');
+}
+function fix(c){
+  if(!c.moves){c.moves=Object.entries(c.cmds||{}).map(([n,v])=>{const[f,d]=v.split(/\s*\/\s*派生\s*/);return{id:uid(),cat:/^SA\d/.test(n)?'SA':'必殺技',n,c:f,d:d||'',a:''}})}
+  delete c.cmds;c.hi=c.hi||[];
+  if(!c.combos){c.combos=[];for(const ch of c.chapters||[])for(const g of ch.groups||[])for(const x of g.combos||[]){
+    const pre=(g.g?'【'+g.g+'】':'')+(g.gn?g.gn+' ':'');
+    c.combos.push({id:x.id||uid(),k:x.k||'',r:x.r,n:(pre+(x.n||'')).trim(),tags:ch.t?[ch.t]:[],off:[],lock:!!x.lock,fav:!!x.fav})}}
+  delete c.chapters;
+  for(const x of c.combos){x.tags=[...new Set((x.tags||[]).map(t=>OLDTAG[t]||t).filter(t=>ALLTAGS.includes(t)))];x.off=x.off||[]}
+  return c;
+}
+
+/* ---------- 保存（この端末：IndexedDB＋localStorageの二重保存） ---------- */
+let chars=[];
+const LS='combobook.chars',LS2='combobook.ui';
+let ui={cur:null,v:'both'};try{Object.assign(ui,JSON.parse(localStorage.getItem(LS2)||'{}'))}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(LS2,JSON.stringify(ui))}catch(e){}};
+const IDB={db:null,
+  open(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('combobook',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(this.db=r.result);r.onerror=()=>rej(r.error)})},
+  get(k){return new Promise((res,rej)=>{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+  set(k,v){return new Promise((res,rej)=>{const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}};
+let saveQ=Promise.resolve(),persisted=false;
+function saveAll(){
+  const snap=JSON.parse(JSON.stringify(chars));
+  try{localStorage.setItem(LS,JSON.stringify(snap))}catch(e){}
+  if(IDB.db)saveQ=saveQ.then(()=>IDB.set('chars',snap)).catch(()=>toast('保存に失敗しました。バックアップを取っておいてね'));
+  if(!persisted&&navigator.storage&&navigator.storage.persist){persisted=true;navigator.storage.persist().catch(()=>{})}
+}
+function touched(){ui.changedAt=Date.now();saveUI()}
+function put(c){const i=chars.findIndex(x=>x.id===c.id);if(i<0)chars.push(c);else chars[i]=c;touched();saveAll();renderAll()}
+function drop(id){chars=chars.filter(x=>x.id!==id);if(ui.cur===id)ui.cur=null;touched();saveAll();renderAll()}
+function toast(t){$('saveInfo').textContent=t}
+const ymd=t=>{const d=new Date(t);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()};
+const info=()=>toast('データはこの端末に保存されています。'+(ui.backupAt?`最終バックアップ：${ymd(ui.backupAt)}`:'まだバックアップがありません。'));
+
+/* ---------- 一覧 ---------- */
+const st={q:'',tag:'',k:-1};
+const VIEWS=[['both','技＋コマンド'],['name','技名だけ'],['cmd','コマンドだけ']];
+const sorted=()=>[...chars].sort((a,b)=>(a.order||0)-(b.order||0));
+const cnt=c=>(c.combos||[]).length;
+function curChar(){return chars.find(c=>c.id===ui.cur)||sorted()[0]||null}
+function match(c,x){
+  if(st.k>=0){const a=ks(x.k,c.stockMax||3);if(a&&!a.includes(st.k))return false}
+  if(st.tag==='★'&&!x.fav)return false;
+  if(st.tag&&st.tag!=='★'&&!tagsOf(c,x).includes(st.tag))return false;
+  if(st.q&&!(x.r+' '+(x.n||'')+' '+tagsOf(c,x).join(' ')).toLowerCase().includes(st.q))return false;
+  return true;
+}
+function routeHTML(c,r){return toks(c,r).map(([m,cm])=>{const nm=`<b>${esc(m)}</b>`;const inner=ui.v==='name'||!cm?nm:ui.v==='cmd'?`<b>${esc(cm)}</b>`:nm+`<i>${esc(cm)}</i>`;return `<span class="m ${cls(c,m)}">${inner}</span>`}).join('<span class="ar">▶</span>')}
+function card(c,x,i){
+  const auto=autoTags(c,x.r,x.k);
+  const tg=tagsOf(c,x).map(t=>`<button type="button" class="tg ${auto.includes(t)?'':'u'}" data-tag="${esc(t)}">${esc(t)}</button>`).join('');
+  const meta=tg;
+
+  return `<div class="card"><div class="ch"><div class="route">${routeHTML(c,x.r)}</div><button type="button" class="fav" data-a="fav" data-i="${i}" aria-pressed="${!!x.fav}" aria-label="お気に入り">★</button><button type="button" class="more" data-a="menu" data-i="${i}" aria-label="メニュー">⋯</button></div>${x.n?`<p class="note">${esc(x.n)}</p>`:''}<div class="tags">${meta}</div></div>`;
+}
+function fillFilters(c){
+  const ts=$('tagSel'),cntMap=new Map();
+  for(const x of c?c.combos:[])for(const t of tagsOf(c,x))cntMap.set(t,(cntMap.get(t)||0)+1);
+  if(st.tag&&st.tag!=='★'&&!cntMap.has(st.tag))st.tag='';
+  const favN=c?c.combos.filter(x=>x.fav).length:0;
+  ts.innerHTML=`<option value="">タグ：すべて</option><option value="★">★ お気に入り（${favN}）</option>`+TAGCAT.map(([g,l])=>{const o=l.filter(t=>cntMap.has(t));return o.length?`<optgroup label="${esc(g.replace(/（自動）/,''))}">`+o.map(t=>`<option value="${esc(t)}">${esc(t)}（${cntMap.get(t)}）</option>`).join('')+'</optgroup>':''}).join('');
+  ts.value=st.tag;
+}
+function renderAll(){
+  const c=curChar();
+  if(dr.open)renderDrawer();
+  const inChar=view==='char'&&c;
+  $('title').textContent='スト6 コンボ帳';if(inChar)$('cname').innerHTML=`<b>${esc(c.name)}</b>`;
+  $('viewBtn').hidden=!inChar;$('homeBtn').hidden=view==='home';$('fl').hidden=!inChar;$('charArea').hidden=!inChar;$('fab').hidden=!inChar;
+  $('viewBtn').textContent=(VIEWS.find(v=>v[0]===ui.v)||VIEWS[0])[1];
+  if(!inChar){$('viewArea').innerHTML=view==='help'?helpHTML():homeHTML();return}
+  $('viewArea').innerHTML='';
+  fillFilters(c);
+  const filtered=!!(st.q||st.tag||st.k>=0);$('clearF').hidden=!filtered;
+  if(!c){$('cntTxt').textContent='';$('list').innerHTML=`<div class="empty"><p>まだキャラがいません。</p><div class="row"><button type="button" class="btn pri" data-a="import">インポート</button><button type="button" class="btn" data-a="newchar">${IC.plus}キャラを作る</button></div></div>`;return}
+  let out='',n=0;
+  c.combos.forEach((x,i)=>{if(match(c,x)){out+=card(c,x,i);n++}});
+  $('cntTxt').textContent=cnt(c)?`${n}件${filtered?` / 全${cnt(c)}件`:''}`:'';
+  $('list').innerHTML=out||(cnt(c)?`<p class="empty">${st.tag==='★'?'まだお気に入りがないよ。★をタップして登録。':'条件に合うコンボがありません'}</p>`:`<div class="empty"><p>${esc(c.name)}のコンボはまだありません。</p><p class="hint">右下の「コンボ追加」から。先にメニューの「技リスト」に必殺技やSAを登録しておくと、ボタンで組み立てられます。</p><div class="row"><button type="button" class="btn" data-a="moves">技リスト（${c.moves.length}）</button><button type="button" class="btn" data-a="import">インポート</button></div></div>`);
+}
+
+/* ---------- ドロワー ---------- */
+const dr=$('drawer');
+function renderDrawer(){
+  const c=curChar(),q=$('drq').value.trim().toLowerCase();
+  $('drList').innerHTML=sorted().filter(x=>!q||x.name.toLowerCase().includes(q)).map(x=>`<button type="button" data-c="${esc(x.id)}" aria-current="${!!(c&&x.id===c.id)}">${badge(x.name)}<span>${esc(x.name)}</span><small>${cnt(x)||''}</small></button>`).join('')||'<p class="hint">見つかりません</p>';
+  $('drMoves').textContent=c?`技リスト（${c.name}）`:'技リスト';$('drMoves').disabled=!c;$('drSet').disabled=!c;
+}
+$('burger').onclick=()=>{$('drq').value='';renderDrawer();dr.showModal();const a=$('drList').querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'center'})};
+$('drClose').onclick=()=>dr.close();
+dr.addEventListener('click',e=>{if(e.target===dr)dr.close();const b=e.target.closest('[data-c]');if(b){dr.close();openChar(b.dataset.c)}});
+$('drHome').onclick=()=>{dr.close();go('home')};
+$('drHelp').onclick=()=>{dr.close();go('help')};
+$('drq').oninput=renderDrawer;
+$('drMoves').onclick=()=>{dr.close();movesD(curChar())};
+$('drSet').onclick=()=>{dr.close();csetD(curChar())};
+$('drManage').onclick=()=>{dr.close();charsD()};
+$('drImport').onclick=()=>{dr.close();importD()};
+
+/* ---------- ダイアログ ---------- */
+const dlg=$('dlg'),body=$('dlgBody');
+function openD(title,html,onSubmit,foot){
+  body.innerHTML=`<div class="dh"><h4>${esc(title)}</h4><button type="button" class="x" data-close aria-label="閉じる">×</button></div>`+html+(foot===false?'':`<div class="foot">${foot||'<button type="button" class="btn" data-close>キャンセル</button><button class="btn pri" value="ok">保存</button>'}</div>`);
+  body.onclick=null;
+  body.onsubmit=e=>{e.preventDefault();const r=onSubmit&&onSubmit(new FormData(body));if(r!==false)dlg.close()};
+  body.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dlg.close());
+  if(!dlg.open)dlg.showModal();body.scrollTop=0;dlg.scrollTop=0;
+}
+function confirmD(msg,ok,label='削除する'){openD('確認',`<p style="margin:0">${esc(msg)}</p>`,()=>{ok()},`<button type="button" class="btn" data-close>やめる</button><button class="btn pri" value="ok">${esc(label)}</button>`)}
+const clone=c=>JSON.parse(JSON.stringify(c));
+
+/* コンボ編集：技ボタンで組み立て＋タグ */
+const NORMALS=['立小P','立中P','立大P','立小K','立中K','立大K','屈小P','屈中P','屈大P','小足','中足','大足','J小P','J中P','J大P','J小K','J中K','J大K'];
+const SYS=['CDR','DR','前ステップ','インパクト','始動技','…'];
+function comboD(c,i){
+  const isNew=i==null,x=isNew?{k:'',r:'',n:'',tags:[],off:[]}:c.combos[i];
+  let tk=split(x.r),mod='',orNext=false,tab=c.moves.some(m=>m.cat==='必殺技')?'必殺技':'通常技';
+  let man=[...(x.tags||[])],off=[...(x.off||[])];
+  openD(isNew?'コンボを追加':'コンボを編集',`
+  <div class="bprev" id="bprev"></div>
+  <div class="bctl"><button type="button" id="bundo">戻す</button><button type="button" id="bclr">全消し</button><button type="button" id="bor" aria-pressed="false">or</button><button type="button" data-rep="×2">×2</button><button type="button" data-rep="×3">×3</button><button type="button" data-rep="(長押し)">長押し</button></div>
+  <div class="bctl" style="grid-template-columns:auto repeat(4,minmax(0,1fr))"><span class="hint" style="align-self:center;padding-right:4px">強さ</span>${['弱','中','強','OD'].map(s=>`<button type="button" data-mod="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
+  <div class="seg" id="btabs"></div>
+  <div class="pal" id="bpal"></div>
+  <label>ルート（直接書いてもOK）<textarea name="r" id="froute" rows="2">${esc(x.r)}</textarea></label>
+  <div id="tagEd"></div>
+  <label>メモ（任意）<textarea name="n" rows="2">${esc(x.n)}</textarea></label>
+  <p class="err" id="ferr"></p>`,fd=>{
+    const r=normRoute(fd.get('r')||'');if(!r){$('ferr').textContent='ルートを入れてね';return false}
+    const auto=autoTags(c,r,x.k||'');
+    const item={id:isNew?uid():x.id,k:x.k||'',r,n:(fd.get('n')||'').trim(),tags:man.filter(t=>ALLTAGS.includes(t)&&!auto.includes(t)),off:off.filter(t=>auto.includes(t)),fav:!!x.fav};
+    const d=clone(c);if(isNew)d.combos.push(item);else d.combos[i]=item;put(d);
+  });
+  const ta=$('froute'),pv=$('bprev');
+  const drawTags=()=>{const auto=autoTags(c,tk.join(' → '),x.k||'');
+    $('tagEd').innerHTML=`<p class="hint" style="margin-bottom:6px">自動タグ（タップで外せる）</p><div class="tagEd">${auto.map(t=>`<button type="button" class="tg ${off.includes(t)?'offt':''}" data-at="${esc(t)}">${esc(t)}</button>`).join('')||'<span class="hint">技を入れると付きます</span>'}</div>`+TAGCAT.filter(([g])=>PICK.includes(g)).map(([g,l])=>`<p class="hint" style="margin:10px 0 6px">${g}（タップで選択）</p><div class="tagEd">${l.map(t=>`<button type="button" class="tg ${man.includes(t)?'u on':'offt pick'}" data-mt="${esc(t)}" aria-pressed="${man.includes(t)}">${esc(t)}</button>`).join('')}</div>`).join('')};
+  const draw=()=>{pv.innerHTML=tk.length?tk.map((t,j)=>`<button type="button" class="m ${cls(c,t)}" data-ti="${j}" aria-label="${esc(t)}を消す"><b>${esc(t)}</b></button>`).join('<span class="ar">▶</span>'):'<span class="ph">下の技をタップするとここに並びます</span>';drawTags()};
+  const sync=()=>{ta.value=tk.join(' → ');draw()};
+  const tabs=[['通常技',NORMALS.map(n=>({n}))],...CATS.map(k=>[k,c.moves.filter(m=>m.cat===k)]),['システム',SYS.map(n=>({n}))]].filter(([k,l])=>l.length);
+  const drawPal=()=>{$('btabs').innerHTML=tabs.map(([k])=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${k}</button>`).join('');
+    const l=(tabs.find(t=>t[0]===tab)||tabs[0])[1];
+    const k=tab==='SA'?'sa':tab==='必殺技'?'sp':tab==='システム'?'rush':'';
+    $('bpal').innerHTML=l.map(m=>`<button type="button" class="${tab==='システム'&&/^(始動技|…)$/.test(m.n)?'aux':k}" data-mv="${esc(m.n)}">${esc(m.n)}${m.a?`<small>${esc(m.a)}</small>`:m.c?`<small>${esc(m.c)}</small>`:''}</button>`).join('')+(c.moves.length?'':'<p class="hint" style="grid-column:1/-1">必殺技やSAはメニューの「技リスト」に登録するとここに出ます。</p>')};
+  const setMod=v=>{mod=v;body.querySelectorAll('[data-mod]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mod===mod)))};
+  const add=n=>{const mv=mvOf(c,n);let t=n;
+    if(mod&&((mv&&mv.cat!=='特殊技')||(!mv&&!NORMALS.includes(n)&&!SYS.includes(n))))t=mod+n;
+    if(orNext&&tk.length)tk[tk.length-1]+=' or '+t;else tk.push(t);
+    setMod('');orNext=false;$('bor').setAttribute('aria-pressed','false');sync()};
+  body.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.mv!=null)return add(b.dataset.mv);
+    if(b.dataset.tab){tab=b.dataset.tab;drawPal();return}
+    if(b.dataset.mod){setMod(mod===b.dataset.mod?'':b.dataset.mod);return}
+    if(b.dataset.rep){if(tk.length){tk[tk.length-1]=tk[tk.length-1].replace(/×\d+$/,'')+b.dataset.rep;sync()}return}
+    if(b.dataset.ti!=null){tk.splice(+b.dataset.ti,1);sync();return}
+    if(b.dataset.at){const t=b.dataset.at;off=off.includes(t)?off.filter(z=>z!==t):[...off,t];drawTags();return}
+    if(b.dataset.mt){const t=b.dataset.mt;man=man.includes(t)?man.filter(z=>z!==t):[...man,t];drawTags();return}
+    if(b.id==='bundo'){tk.pop();sync();return}
+    if(b.id==='bclr'){tk=[];sync();return}
+    if(b.id==='bor'){orNext=!orNext;b.setAttribute('aria-pressed',String(orNext));return}
+  };
+  ta.oninput=()=>{tk=split(normRoute(ta.value));draw()};
+  drawPal();draw();
+}
+/* 技リスト */
+function movesD(c){
+  if(!c)return;const edit=true;
+  openD('技リスト：'+c.name,`
+  <p class="hint">コンボを組み立てるときのボタンになります。通常技（立中P・屈大Pなど）とCDR・DRは最初から入っているので、必殺技・特殊技・SAを登録してね。</p>
+  <button type="button" class="btn pri" id="mvAdd">${IC.plus}技を追加</button>
+  <div class="clist">${CATS.map(k=>{const l=c.moves.map((m,i)=>[m,i]).filter(([m])=>m.cat===k);return l.length?`<p class="mvcat">${k}</p>`+l.map(([m,i])=>`<div class="ci"><b>${esc(m.n)}</b><span class="tag">${esc(m.c)}</span>${edit?`<button type="button" class="btn sm" data-me="${i}" aria-label="編集">${IC.edit}</button><button type="button" class="btn sm del" data-md="${i}" aria-label="削除">${IC.del}</button>`:''}${m.a||m.d?`<small>${esc([m.a,m.d?'派生 '+m.d:''].filter(Boolean).join('・'))}</small>`:''}</div>`).join(''):''}).join('')||'<p class="hint">まだ技がありません。</p>'}</div>`,null,'<button type="button" class="btn" data-close>閉じる</button>');
+  if(!edit)return;
+  $('mvAdd').onclick=()=>moveD(c,null);
+  body.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>moveD(c,+b.dataset.me));
+  body.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{const m=c.moves[+b.dataset.md];confirmD(`技「${m.n}」をリストから消します（登録済みのコンボはそのまま）。`,()=>{const d=clone(c);d.moves.splice(+b.dataset.md,1);put(d);setTimeout(()=>movesD(d))})});
+}
+function moveD(c,i){
+  const m=i==null?{cat:'必殺技',n:'',a:'',c:'',d:''}:c.moves[i];
+  openD(i==null?'技を追加':'技を編集',`
+  <label>種類<select name="cat">${CATS.map(k=>`<option ${k===m.cat?'selected':''}>${k}</option>`).join('')}</select></label>
+  <label>コンボでの書き方<input name="n" required value="${esc(m.n)}" placeholder="五黄殺 / 前大P / SA1"></label>
+  <label>正式名（任意）<input name="a" value="${esc(m.a)}" placeholder="連剋脚"></label>
+  <label>コマンド<input name="c" required value="${esc(m.c)}" placeholder="↓↘→強K"></label>
+  <label>派生で出すとき（任意）<input name="d" value="${esc(m.d)}" placeholder="強K"></label>
+  <p class="hint">必殺技のボタンを「P」「K」とだけ書いておくと、コンボ側の「弱/中/強/OD」に合わせて自動で変わります（例：天穿輪 = →↓↘P）。</p>`,fd=>{
+    const d=clone(c);const mv={id:m.id||uid(),cat:fd.get('cat'),n:fd.get('n').trim(),a:fd.get('a').trim(),c:fd.get('c').trim(),d:fd.get('d').trim()};
+    if(!mv.n||!mv.c)return false;if(i==null)d.moves.push(mv);else d.moves[i]=mv;put(d);setTimeout(()=>movesD(d));
+  },'<button type="button" class="btn" id="mvBack">戻る</button><button class="btn pri" value="ok">保存</button>');
+  $('mvBack').onclick=()=>movesD(c);
+}
+function csetD(c){
+  if(!c)return;
+  openD('キャラ設定：'+c.name,`
+  <label>キャラ名<input name="name" required value="${esc(c.name)}"></label>
+  <label>強化技（ストックで強化される技・カンマ区切り）<input name="hi" value="${esc((c.hi||[]).join(', '))}"></label>`,fd=>{
+    const d=clone(c);d.name=fd.get('name').trim()||d.name;
+    d.hi=fd.get('hi').split(/[,、]/).map(s=>s.trim()).filter(Boolean);put(d)});
+}
+function charsD(){
+  const list=sorted();
+  openD('キャラの追加・削除',`
+  <div style="display:flex;gap:8px"><button type="button" class="btn pri" id="mnew">${IC.plus}キャラを追加</button><button type="button" class="btn" id="mimp">キャラをインポート</button></div>
+  <div class="clist">${list.map((c,i)=>`<div class="ci"><b>${esc(c.name)}</b><span class="tag">${cnt(c)}件</span>
+   <button type="button" class="btn sm" data-m="up" data-i="${i}" aria-label="上へ">↑</button><button type="button" class="btn sm" data-m="export" data-i="${i}">出力</button><button type="button" class="btn sm del" data-m="del" data-i="${i}" aria-label="削除">${IC.del}</button></div>`).join('')||'<p class="hint">まだキャラがいません。</p>'}</div>
+`,null,'<button type="button" class="btn" data-close>閉じる</button>');
+  body.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const c=list[+b.dataset.i];
+    if(b.dataset.m==='del')confirmD(`「${c.name}」と全コンボを削除します。元に戻せません。`,()=>drop(c.id));
+    if(b.dataset.m==='export')exportD(c);
+    if(b.dataset.m==='up'){const i=+b.dataset.i;if(!i)return;const a=clone(list[i]),p=clone(list[i-1]);[a.order,p.order]=[p.order,a.order];if(a.order===p.order)a.order=p.order-1;put(a);put(p);charsD()}});
+  $('mnew').onclick=newCharD;$('mimp').onclick=()=>importD('char');
+}
+function newCharD(){openD('キャラを追加',`<label>キャラ名<input name="n" required placeholder="キャラ名"></label>`,fd=>{const c=newChar(fd.get('n').trim());c.order=Math.max(0,...chars.map(x=>x.order||0))+1;ui.cur=c.id;saveUI();put(c)},'<button type="button" class="btn" data-close>キャンセル</button><button class="btn pri" value="ok">追加</button>')}
+function exportD(c){
+  const a=charText(c),b=comboText(c);
+  openD('出力：'+c.name,`<p class="hint">この形式のままインポートで読み込めます。バックアップや共有に。</p>
+  <label>キャラ（技リスト）<textarea readonly style="min-height:22vh;font-size:13px">${esc(a)}</textarea></label><button type="button" class="btn" id="cpA">キャラをコピー</button>
+  <label>コンボ<textarea readonly style="min-height:30vh;font-size:13px">${esc(b)}</textarea></label><button type="button" class="btn" id="cpB">コンボをコピー</button>`,null,'<button type="button" class="btn" data-close>閉じる</button>');
+  const cp=(el,t)=>el.onclick=async()=>{try{await navigator.clipboard.writeText(t);el.textContent='コピーしました'}catch(e){el.textContent='コピーできませんでした（長押しで選択してね）'}};
+  cp($('cpA'),a);cp($('cpB'),b);
+}
+const FMT_CHAR=`@ジュリ
+@技 必殺技 天穿輪[→↓↘P]
+@技 必殺技 五黄殺[↓↘→強K / 派生 強K]
+@技 特殊技 前大P[→強P] // 連剋脚
+@技 SA SA1[↓↘→↓↘→K]`;
+const FMT_COMBO=`@ジュリ
+中足 > CDR屈大P > 立中P > 屈中P > 中風破刃 // 前ステ起き攻め
+
+中足 > CDR屈大P > 立中P > 屈中P > 強化五黄殺 > 暗剣殺 > SA3 // リーサル #ストック2
+
+立中P > 屈中P > OD風破刃 > 前中P > 五黄殺 #ストック1 #画面中央`;
+function importD(kind){
+  kind=kind||'combo';
+  openD('インポート',`
+  <div class="seg"><button type="button" data-k2="combo" aria-pressed="${kind==='combo'}">コンボ</button><button type="button" data-k2="char" aria-pressed="${kind==='char'}">キャラ（技リスト）</button></div>
+  <p class="hint">${kind==='char'?'キャラの技リストを登録します。同じ名前のキャラがいれば技を追加・上書き、いなければ新しく作ります。':'先に「キャラ（技リスト）」で技を登録してから読み込んでね。CDR・ノーゲージ・SA・始動技のタグは自動で付きます。ストックや状況は #ストック1 #画面端 のようにタグで書きます（使えるタグは決まっています）。'}</p>
+  <pre style="font-size:12.5px">${esc(kind==='char'?FMT_CHAR:FMT_COMBO)}</pre>
+  <div class="cpbar"><button type="button" class="btn sm" id="cpf">この例をコピー</button><button type="button" class="btn sm" id="toHelp">詳しい書き方</button></div>
+  <label>テキスト<textarea name="t" id="imt" style="min-height:160px;font-size:14px"></textarea></label>
+  <label>またはファイル<input type="file" id="imf" accept=".txt,.md,text/plain"></label>
+  <div id="impv" class="hint"></div>`,fd=>{
+    const r=check(kind,fd.get('t'));
+    if(!r.ok){show(r);return false}
+    let last=null;
+    if(kind==='char'){for(const x of r.out){const tgt=chars.find(c=>c.name===x.name);
+      if(!tgt){const c=newChar(x.name);c.moves=x.moves;c.hi=x.hi;c.order=Math.max(0,...chars.map(y=>y.order||0))+1;put(c);last=c.id;continue}
+      const d=clone(tgt);for(const mv of x.moves){const i=d.moves.findIndex(y=>y.n===mv.n);if(i>=0)d.moves[i]=mv;else d.moves.push(mv)}if(x.hi.length)d.hi=x.hi;put(d);last=d.id}}
+    else{for(const x of r.out){const d=clone(chars.find(c=>c.name===x.name));d.combos.push(...x.combos.map(({line,...y})=>y));put(d);last=d.id}}
+    if(last){ui.cur=last;saveUI();st.tag='';st.q='';$('q').value='';go('char')}
+  },'<button type="button" class="btn" data-close>キャンセル</button><button class="btn pri" value="ok">読み込む</button>');
+  body.querySelectorAll('[data-k2]').forEach(b=>b.onclick=()=>importD(b.dataset.k2));
+  const show=r=>{const el=$('impv');if(r.ok){el.style.color='';el.textContent=r.msg}else{el.style.color='var(--red)';const E=r.errs.filter(e=>!e.startsWith('使えるタグ')),T=r.errs.find(e=>e.startsWith('使えるタグ'));el.innerHTML=E.slice(0,8).map(esc).join('<br>')+(E.length>8?`<br>ほか${E.length-8}件`:'')+(T?'<br><span style="color:var(--mute)">'+esc(T)+'</span>':'')}};
+  const pv=()=>{const t=$('imt').value;if(!t.trim()){$('impv').textContent='';return}show(check(kind,t))};
+  $('imt').oninput=pv;
+  $('imf').onchange=async e=>{const f=e.target.files[0];if(f){$('imt').value=await f.text();pv()}};
+  $('cpf').onclick=async()=>{try{await navigator.clipboard.writeText(kind==='char'?FMT_CHAR:FMT_COMBO);$('cpf').textContent='コピーしました'}catch(e){}};
+  $('toHelp').onclick=()=>{dlg.close();go('help')};
+}
+function check(kind,t){
+  if(kind==='char'){const{out,errs}=parseCharText(t);if(!out.length&&!errs.length)errs.push('「@キャラ名」の行が見つかりません');
+    if(out.some(x=>!x.moves.length))errs.push(...out.filter(x=>!x.moves.length).map(x=>`「${x.name}」に技が1つもありません`));
+    return errs.length?{ok:false,errs}:{ok:true,out,msg:out.map(x=>`${x.name}：技${x.moves.length}（${chars.some(c=>c.name===x.name)?'既存キャラに追加':'新しいキャラ'}）`).join(' ／ ')}}
+  const{out,errs}=parseComboText(t);if(!out.length&&!errs.length)errs.push('「@キャラ名」の行が見つかりません');
+  for(const x of out){const c=chars.find(y=>y.name===x.name);
+    if(!c){errs.push(`${x.line}行目：「${x.name}」というキャラがいません（先にキャラを作ってね）`);continue}
+    if(!c.moves.length){errs.push(`「${x.name}」の技リストが空です。先にキャラ（技リスト）をインポートしてね`);continue}
+    if(!x.combos.length)errs.push(`「${x.name}」のコンボがありません`);
+    for(const y of x.combos){const bad=unknownMoves(c,y.r);if(bad.length)errs.push(`${y.line}行目：技リストにない技「${[...new Set(bad)].join('、')}」`)}}
+  if(errs.some(e=>e.includes('使えないタグ')))errs.push('使えるタグ：'+ALLTAGS.join('、'));
+  return errs.length?{ok:false,errs}:{ok:true,out,msg:out.map(x=>`${x.name}：${x.combos.length}コンボを追加`).join(' ／ ')};
+}
+
+/* ---------- 画面切り替え・テーマ ---------- */
+let view='home';
+function go(v){view=v;renderAll();scrollTo(0,0)}
+function openChar(id){ui.cur=id;ui.recent=[id,...(ui.recent||[]).filter(x=>x!==id)].slice(0,4);saveUI();st.k=-1;st.tag='';st.q='';$('q').value='';go('char')}
+function badge(n){return ''}
+const PALS=[['dark','ダーク','#121214','#ececf0'],['light','ライト','#f4f4f6','#16161a'],['night','パープル','#1c0a22','#ff2e88']];
+function setPal(p){if(!PALS.some(x=>x[0]===p))p=p==='paper'?'light':p?'dark':'night';ui.pal=p;saveUI();if(p&&p!=='night')document.documentElement.dataset.pal=p;else delete document.documentElement.dataset.pal;const m=document.querySelector('meta[name=theme-color]');const P=PALS.find(x=>x[0]===(p||'night'));if(m&&P)m.content=P[3]}
+setPal(ui.pal||'night');
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function installHTML(){if(standalone||ui.hideInstall)return '';
+  return `<div class="note2"><b>ホーム画面に追加しよう</b>${isIOS?'Safariの下の共有ボタン（□に↑）→「ホーム画面に追加」で、アプリとして全画面で使えます。データも消えにくくなります。':'ブラウザのメニューから「ホーム画面に追加」または「アプリをインストール」で、アプリとして使えます。'}<div class="row"><button type="button" class="btn sm" data-a="hideInstall">閉じる</button></div></div>`}
+function backupWarnHTML(){const ch=ui.changedAt||0,bk=ui.backupAt||0;if(!ch||ch<=bk)return '';if(bk&&Date.now()-bk<14*864e5)return '';
+  return `<div class="note2 warn"><b>バックアップしておこう</b>${bk?'前回のバックアップから2週間以上たっています。':'まだ一度もバックアップしていません。'}<div class="row"><button type="button" class="btn pri sm" data-a="backup">今すぐバックアップ</button></div></div>`}
+async function doBackup(){
+  const txt=JSON.stringify({app:'combobook',v:1,at:new Date().toISOString(),chars});
+  const d=new Date(),name=`combo-backup-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
+  const file=new File([txt],name,{type:'application/json'});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'コンボ帳バックアップ'})}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+    ui.backupAt=Date.now();saveUI();info();renderAll();
+  }catch(e){if(e&&e.name!=='AbortError')toast('バックアップできませんでした')}
+}
+function doRestore(){const f=$('restoreFile');f.value='';f.onchange=async()=>{const file=f.files[0];if(!file)return;
+  let data;try{data=JSON.parse(await file.text())}catch(e){return confirmD('このファイルは読み込めませんでした。',()=>{},'OK')}
+  if(!data||data.app!=='combobook'||!Array.isArray(data.chars))return confirmD('コンボ帳のバックアップファイルではないようです。',()=>{},'OK');
+  const n=data.chars.reduce((a,c)=>a+((c.combos||[]).length),0);
+  confirmD(`${ymd(data.at||Date.now())} のバックアップ（${data.chars.length}キャラ・${n}コンボ）で、今のデータを全部置き換えます。`,()=>{chars=data.chars.map(fix);touched();ui.backupAt=Date.now();saveUI();saveAll();info();go('home')},'復元する')};f.click()}
+function homeHTML(){
+  const list=sorted(),rec=(ui.recent||[]).map(id=>chars.find(c=>c.id===id)).filter(Boolean);
+  const btn=c=>`<button type="button" data-c="${esc(c.id)}" class="${cnt(c)?'has':''}"><span class="nm">${badge(c.name)}${esc(c.name)}</span><small>${cnt(c)?cnt(c)+'コンボ':'まだなし'}</small></button>`;
+  const total=list.reduce((a,c)=>a+cnt(c),0);
+  return `<div class="home">
+  <div class="hero"><b>コンボ帳</b><p>${list.length}キャラ・${total}コンボ。キャラを選ぶとコンボ一覧が開きます。</p></div>
+  ${installHTML()}${backupWarnHTML()}
+  ${rec.length?`<h2>最近開いたキャラ</h2><div class="grid">${rec.map(btn).join('')}</div>`:''}
+  <h2>キャラ一覧</h2>
+  ${list.length?`<div class="grid">${list.map(btn).join('')}</div>`:`<p class="hint">まだキャラがいません。</p>`}
+  <h2>ツール</h2>
+  <div class="tools"><button type="button" class="btn" data-a="import">インポート（キャラ・コンボ）</button><button type="button" class="btn" data-a="help">インポートの書き方</button><button type="button" class="btn" data-a="manage">キャラの追加・削除</button></div>
+  <h2>データのバックアップ</h2>
+  <div class="note2" style="margin-top:0">データはこの端末の中だけに保存されています。アプリを削除したり、Safariのデータを消したり、機種変更したりすると消えるので、ときどきバックアップしてファイルに保存しておいてね。<br><span class="hint">${ui.backupAt?'最終バックアップ：'+ymd(ui.backupAt):'まだバックアップしていません'}</span>
+  <div class="row"><button type="button" class="btn pri" data-a="backup">バックアップを保存</button><button type="button" class="btn" data-a="restore">バックアップから復元</button></div></div>
+  <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+  <h2>テーマカラー</h2>
+  <div class="sw">${PALS.map(([k,l,b,a])=>`<button type="button" data-pal="${k}" aria-pressed="${(ui.pal||'night')===k}"><i style="background:linear-gradient(135deg,${b} 50%,${a} 50%)"></i>${l}</button>`).join('')}</div>
+  </div>`;
+}
+const PROMPT=`次のコンボ情報を、下の形式のテキストに変換してください。説明は不要で、テキストだけを出力してください。
+
+【形式】
+@キャラ名
+技 > 技 > 技 // メモ #ストック2
+
+技 > 技 > 技 // メモ #ストック1
+
+・1行目は「@」のあとにキャラ名
+・コンボは1行に1つ、技を > でつなぐ。コンボとコンボの間は1行あける
+・タグは行の最後に #タグ名 で書く。使えるのは #ストック1 #ストック2 #ストック3 #画面端 #画面中央 #パニカン #壁ドン #ヒット確認 #起き攻め #確反 #対空 #逆択 だけ。それ以外は書かない
+・キャンセルラッシュは「CDR」、生ラッシュは「DR」と書く
+・強さ付きの必殺技は「強天穿輪」「OD風破刃」のように技名の前に付ける
+・通常技は 立中P・屈大P・小足・中足・J大K のように書く
+
+【コンボ情報】
+（ここに貼る）`;
+function helpHTML(){
+  const RC=[['@ジュリ','1行目は @ のあとにキャラ名。続けて別のキャラも書ける'],['技 > 技 > 技','コンボ1つを1行で。コンボとコンボの間は1行あける'],['技 > 技 // メモ','// の後ろはメモ'],['技 > 技 #ストック2 #画面端','行の最後の #○○ はタグ。使えるタグは下の一覧だけ'],['屈大P{↓強P}','{ } でその技のコマンドを直接指定']];
+  const RK=[['@ジュリ','@ のあとにキャラ名。いなければ新しく作られる'],['@技 必殺技 天穿輪[→↓↘P]','種類は 必殺技／特殊技／SA／その他。[ ] の中がコマンド。必殺技のボタンは強さなしのPかKで書くと、弱・中・強・ODが自動で付く'],['@技 特殊技 前大P[→強P] // 連剋脚','// の後ろは正式名（任意）'],['五黄殺[↓↘→強K / 派生 強K]','派生で出すときのボタン（任意）'],['@強化 五黄殺, 暗剣殺','（任意）紫で目立たせる技']];
+  const rules=R=>`<div class="rules">${R.map(([c,d])=>`<div><code>${esc(c)}</code><span>${esc(d)}</span></div>`).join('')}</div>`;
+  return `<div class="help">
+  <div class="hero"><b>インポートの書き方</b><p>インポートボタンから「キャラ（技リスト）」と「コンボ」を切り替えて読み込みます。先に「キャラ（技リスト）」で技を登録してから、「コンボ」を読み込みます。技リストにない技があるとエラーになります。</p></div>
+  <h2>① キャラ（技リスト）</h2>
+  ${rules(RK)}
+  <pre style="margin-top:8px">${esc(FMT_CHAR)}</pre>
+  <div class="cpbar"><button type="button" class="btn" data-copy="char">例をコピー</button><button type="button" class="btn pri" data-a="importChar">キャラをインポート</button></div>
+  <h2>② コンボ</h2>
+  ${rules(RC)}
+  <pre style="margin-top:8px">${esc(FMT_COMBO)}</pre>
+  <div class="cpbar"><button type="button" class="btn" data-copy="combo">例をコピー</button><button type="button" class="btn pri" data-a="import">コンボをインポート</button></div>
+  <h2>使えるタグ</h2>
+  <p class="hint">タグは下のものだけ使えます。「自動」は技から勝手に付くので書かなくてOK。ストックと状況は自分で付けます（コンボの行の最後に #タグ名）。それ以外のタグを書くとエラーになります。</p>
+  <div class="rules">${TAGCAT.map(([g,l])=>`<div><code>${esc(g)}</code><span>${l.map(t=>'#'+esc(t)).join('　')}</span></div>`).join('')}</div>
+  <h2>技名の書き方</h2>
+  <ul><li>通常技（立中P・屈大P・小足・中足・J大K など）は技リストに登録しなくてOK。コマンドも自動で付きます</li><li>CDR（キャンセルラッシュ）、DR（生ラッシュ）、前ステップ、インパクトも登録不要。CDR屈大P のようにくっつけてもOK</li><li>必殺技の強さは 弱・中・強・OD を技名の前に（強天穿輪、OD風破刃）</li><li>×2、×3、(長押し)、A or B も使えます</li></ul>
+  <h2>AIに変換してもらう</h2>
+  <p class="hint">動画のまとめなどをコンボの形式にしてもらうときの依頼文です。</p>
+  <pre>${esc(PROMPT)}</pre>
+  <div class="cpbar"><button type="button" class="btn" data-copy="prompt">依頼文をコピー</button></div>
+  </div>`;
+}
+function menuD(c,i){
+  const x=c.combos[i];
+  openD('コンボの操作',`<div class="route" style="margin-bottom:4px">${routeHTML(c,x.r)}</div>
+  <button type="button" class="btn" id="mEdit">${IC.edit}編集</button>
+  <div class="two"><button type="button" class="btn" id="mUp" ${i===0?'disabled':''}>↑ 上へ</button><button type="button" class="btn" id="mDn" ${i===c.combos.length-1?'disabled':''}>↓ 下へ</button></div>
+  <button type="button" class="btn del" id="mDel">${IC.del}削除</button>`,null,'<button type="button" class="btn" data-close>閉じる</button>');
+  const mv=d=>{const e=clone(c),j=i+d;[e.combos[i],e.combos[j]]=[e.combos[j],e.combos[i]];dlg.close();put(e)};
+  $('mEdit').onclick=()=>comboD(c,i);$('mUp').onclick=()=>mv(-1);$('mDn').onclick=()=>mv(1);
+  $('mDel').onclick=()=>confirmD('このコンボを削除します：'+x.r,()=>{const d=clone(c);d.combos.splice(i,1);put(d)});
+}
+
+/* ---------- イベント ---------- */
+$('tagSel').onchange=e=>{st.tag=e.target.value;renderAll();scrollTo(0,0)};
+$('q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();renderAll()});
+$('clearF').onclick=()=>{st.q='';st.tag='';st.k=-1;$('q').value='';renderAll()};
+$('viewBtn').onclick=()=>{const i=VIEWS.findIndex(v=>v[0]===ui.v);ui.v=VIEWS[(i+1)%VIEWS.length][0];saveUI();renderAll()};
+$('homeBtn').onclick=()=>go('home');
+$('fab').onclick=()=>{const c=curChar();if(c)comboD(c,null)};
+$('main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const c=curChar();
+  if(b.dataset.tag){st.tag=b.dataset.tag;renderAll();scrollTo({top:0,behavior:'smooth'});return}
+  if(b.dataset.c)return openChar(b.dataset.c);
+  if(b.dataset.pal){setPal(b.dataset.pal);renderAll();return}
+  if(b.dataset.copy){const t={prompt:PROMPT,char:FMT_CHAR,combo:FMT_COMBO}[b.dataset.copy];navigator.clipboard.writeText(t).then(()=>{b.textContent='コピーしました'},()=>{b.textContent='コピーできませんでした'});return}
+  const a=b.dataset.a;if(!a)return;
+  if(a==='import')return importD('combo');
+  if(a==='importChar')return importD('char');
+  if(a==='help')return go('help');
+  if(a==='backup')return doBackup();
+  if(a==='restore')return doRestore();
+  if(a==='hideInstall'){ui.hideInstall=true;saveUI();renderAll();return}
+  if(a==='manage')return charsD();
+  if(a==='newchar')return newCharD();
+  if(!c)return;
+  if(a==='moves')return movesD(c);
+  const i=+b.dataset.i;
+  if(a==='fav'){const d=clone(c);d.combos[i].fav=!d.combos[i].fav;put(d);return}
+  if(a==='menu')return menuD(c,i);
+});
+
+/* ---------- 起動 ---------- */
+(async()=>{
+  let loaded=null;
+  try{await IDB.open();loaded=await IDB.get('chars')}catch(e){}
+  if(!loaded){try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(Array.isArray(l)&&l.length)loaded=l}catch(e){}}
+  if(!loaded||!loaded.length){loaded=JSON.parse($('seed').textContent);chars=loaded.map(fix);saveAll()}
+  else chars=loaded.map(fix);
+  info();renderAll();
+})();
+/* ---------- オフライン対応と更新 ---------- */
+if('serviceWorker' in navigator){
+  let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const showUpd=w=>{const b=$('upd');b.hidden=false;b.onclick=()=>{b.textContent='更新中…';w.postMessage('skip')}};
+    if(reg.waiting&&navigator.serviceWorker.controller)showUpd(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpd(w)})});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
