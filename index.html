@@ -77,6 +77,8 @@ main{max-width:760px;margin:0 auto;padding:4px 10px 120px}
 .m.od{background:var(--od);color:#2a1300}
 .m.st{background:var(--lilac);color:var(--bg)}
 .m.sa{background:var(--sa);color:var(--bg)}
+.m.tc{background:var(--card2);box-shadow:inset 0 0 0 2px var(--lilac)}
+.m.tc i{color:var(--lilac);opacity:1}
 .m.x{background:none;border:1px dashed var(--mute);color:var(--mute)}
 .ar{color:var(--mute);font-size:11px}
 .fav{flex:none;width:40px;height:40px;border:0;background:none;font-size:22px;line-height:1;color:var(--line);margin:-6px -4px 0 0}
@@ -174,6 +176,17 @@ dialog::backdrop{background:rgba(10,0,14,.72)}
 .seg{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
 .seg button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pal>.np,.pal>.tcbar{grid-column:1/-1}
+.np{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.dpad{display:grid;grid-template-columns:repeat(3,44px);gap:4px}
+.dpad button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-size:20px;font-weight:700;padding:0}
+.dpad button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.nbs button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card2);font-size:14px;font-weight:700;padding:2px}
+.nbs button.k{background:var(--card)}
+.nbs button[aria-pressed=true]{background:var(--lilac);color:var(--bg);border-color:var(--lilac)}
+.tcbar{display:flex;gap:6px;align-items:center;margin-top:8px;background:var(--card);border:2px solid var(--lilac);border-radius:12px;padding:8px}
+.tcbar span{flex:1;font-weight:700;font-size:14px}
 .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
 .pal button{min-height:50px;border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:4px;font-size:14px;font-weight:700;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .pal button small{font-size:10.5px;font-weight:400;opacity:.75;margin-top:2px}
@@ -215,7 +228,7 @@ dialog::backdrop{background:rgba(10,0,14,.72)}
   <div class="dfoot"><button type="button" class="btn" id="drHome">ホーム</button><button type="button" class="btn" id="drHelp">インポートの書き方</button><button type="button" class="btn" id="drMoves">技リスト</button><button type="button" class="btn" id="drSet">キャラ設定</button><button type="button" class="btn" id="drManage">キャラの追加・削除</button><button type="button" class="btn" id="drImport">インポート</button></div>
 </div></dialog>
 
-<script type="application/json" id="seed">[{"chapters":[],"hi":[],"id":"c01","moves":[],"name":"リュウ","order":1,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c02","moves":[],"name":"ルーク","order":2,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c03","moves":[],"name":"ジェイミー","order":3,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c04","moves":[],"name":"春麗","order":4,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c05","moves":[],"name":"ガイル","order":5,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c06","moves":[],"name":"キンバリー","order":6,"stockMax":3,"stockName":""},{"combos":[{"fav":false,"id":"z3b74v","k":"","n":"締め後はラッシュ立中Pが重なるが、投げは埋まらない。","off":[],"r":"屈小P×3 → 強天穿輪","tags":[]},{"fav":false,"id":"8hppv1","k":"","n":"締め後はラッシュ立中Pが重なるが、投げは埋まらない。","off":[],"r":"小足 → 屈小P×2 → 強天穿輪","tags":[]},{"fav":false,"id":"zf9aq9","k":"","n":"相手の連携への暴れで屈小Pがスカりそうな時に有効。 締め後はラッシュ立中Pが重なるが、投げは埋まらない。","off":[],"r":"小足 → 立小P → 立小K → 強天穿輪","tags":[]},{"fav":false,"id":"i0elg5","k":"","n":"強よりダメージが240下がる代わりに、ラッシュから投げが埋まる。","off":[],"r":"屈小P×3 → 弱天穿輪","tags":["起き攻め"]},{"fav":false,"id":"wwts0c","k":"","n":"風破ストック+1。前ステから起き攻め可（その場受け身時はシミーが遅らせグラップに吸われる点に注意）。","off":[],"r":"屈小P×3 → 中風破刃","tags":["起き攻め"]},{"fav":false,"id":"vq6gny","k":"","n":"風破ストック+1。前ステから起き攻め可（その場受け身時はシミーが遅らせグラップに吸われる点に注意）。","off":[],"r":"小足 → 屈小P×2 → 中風破刃","tags":["起き攻め"]},{"fav":false,"id":"0mtsxp","k":"0","n":"ラッシュ立中P埋まり（投げ不可）。ストック温存向き。","off":[],"r":"小P×2 → OD風破刃 → 前中P → 強天穿輪","tags":[]},{"fav":false,"id":"6phzfd","k":"0","n":"運び優秀。ラッシュから打撃・投げ両方が埋まり、前ステから打撃も重なる。","off":[],"r":"小P×2 → OD風破刃 → 前中P → 強化五黄殺","tags":[]},{"fav":false,"id":"f8mwt9","k":"0","n":"カウンター時。","off":[],"r":"小P → 屈中P → OD風破刃 → …","tags":[]},{"fav":false,"id":"yv4e6r","k":"1+","n":"少し遅らせ前ステ→少し歩き立中Pで打撃・投げ・シミー可（難しければ前ステ2回で+1F）。","off":[],"r":"小P×3 → OD風破刃 → 前中P → 強化五黄殺 → 暗剣殺","tags":[]},{"fav":false,"id":"ur36kf","k":"0-2","n":"ストック1以上ならSA1後にK長押しで火力アップ。","off":[],"r":"小P×3 → CDR立小P → 屈大P → CDR前大P → 立中Pタゲコン → SA1","tags":[]},{"fav":false,"id":"0fbz3m","k":"3","n":"五黄殺だけコマンド入力、後はKを「強→弱→中」の順に押すだけで派生。最後を前中Pにすると約10伸びるが難しいので中足推奨。","off":[],"r":"小P×3 → CDR立小P → 屈大P → CDR屈大P → 立中P → 屈中P → 五黄殺 → 歳破衝 → 暗剣殺 → 中足 → SA1","tags":[]},{"fav":false,"id":"2j35wh","k":"0","n":"","off":[],"r":"小P×3 → CDR → 立小P → 屈大P → CDR前大P → 屈中P → 五黄殺 → SA3","tags":[]},{"fav":false,"id":"o20q14","k":"1","n":"","off":[],"r":"小P×3 → CDR → 立小P → 屈大P → CDR前大P → 屈中P → 強化五黄殺(2段目) → SA3","tags":[]},{"fav":false,"id":"9z5dz5","k":"2","n":"","off":[],"r":"小P×3 → CDR → 立小P → 屈大P → CDR前大P → 屈中P → 強化五黄殺 → 暗剣殺 → SA3","tags":[]},{"fav":false,"id":"28p0j3","k":"3","n":"","off":[],"r":"小P×3 → CDR → 立小P → 屈大P → CDR → 屈大P → 立中P → 屈中P → 強化五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 五黄殺 → SA3","tags":[]},{"fav":false,"id":"kmivgz","k":"","n":"ジュリで一番使う基本コンボ。前ステから打撃・投げ・少し歩きシミー可（その場起き上がりには垂直ジャンプや最速後ろ下がりでシミー）。近いとガード時に確反なので先端当てを意識。","off":[],"r":"中足 or 立大P → 中風破刃","tags":[]},{"fav":false,"id":"e2pycy","k":"0","n":"前ステ起き攻め。 始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"scne42","k":"1","n":"中風破刃と同じ起き攻め状況で、火力・運びアップ。 始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → 強化五黄殺","tags":[]},{"fav":false,"id":"dkv9cp","k":"2-3","n":"少し遅らせ前ステ→少し歩きで起き攻め。 始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → 強化五黄殺 → 暗剣殺","tags":[]},{"fav":false,"id":"ywere6","k":"0-2","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中Pタゲコン → SA1(長押し)","tags":[]},{"fav":false,"id":"hc7xm9","k":"3","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → 歳破衝 → 暗剣殺 → 中足 → SA1","tags":[]},{"fav":false,"id":"2xjhla","k":"0-1","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → SA3","tags":[]},{"fav":false,"id":"obejyf","k":"2","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中P → 屈中P → 強化五黄殺 → 暗剣殺 → SA3","tags":[]},{"fav":false,"id":"lleol2","k":"3","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 → CDR屈大P → 立中P → 屈中P → CDR屈大P → 立中P → 屈中P → 強化五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 五黄殺 → SA3","tags":[]},{"fav":false,"id":"oixeax","k":"","n":"ガード時。距離が離れて確反なし。","off":[],"r":"前大P → 弱風破刃","tags":["ヒット確認"]},{"fav":false,"id":"s1lr4y","k":"0","n":"ヒット時。","off":[],"r":"前大P → OD風破刃 → 引き大K → 強天穿輪","tags":["ヒット確認"]},{"fav":false,"id":"belyn6","k":"1+","n":"ヒット時。","off":[],"r":"前大P → OD風破刃 → 引き大K → 五黄殺 → 暗剣殺","tags":["ヒット確認"]},{"fav":false,"id":"0mt0fa","k":"2+","n":"ヒット時。起き攻め可。","off":[],"r":"中・大攻撃 → 五黄殺 → 暗剣殺","tags":["ヒット確認"]},{"fav":false,"id":"16lni4","k":"2+","n":"ガード時。-3Fで確反なし、Dゲージ回収。","off":[],"r":"中・大攻撃 → 五黄殺 → 歳破衝","tags":["ヒット確認"]},{"fav":false,"id":"xyq2w0","k":"3","n":"ガード時は歳破衝止めで確反なし。","off":[],"r":"中足・大P・前大P → 五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 中風破刃","tags":[]},{"fav":false,"id":"irgc86","k":"","n":"ガード時は歳破衝。","off":[],"r":"五黄殺 → 暗剣殺","tags":[]},{"fav":false,"id":"znxcux","k":"","n":"ヒット確認できれば。補正がなく高火力。","off":[],"r":"五黄殺 → SA3","tags":[]},{"fav":false,"id":"g3nl2m","k":"","n":"基本。前ステ少し歩きで起き攻め。","off":[],"r":"立中P → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"roocum","k":"0","n":"強天穿輪締めはストック1保持、五黄殺締めは運びが長く前ステ打撃が重なる。","off":[],"r":"立中P → 屈中P → OD風破刃 → 前中P → 強天穿輪 or 五黄殺","tags":["画面中央"]},{"fav":false,"id":"mr7ih8","k":"1","n":"","off":[],"r":"立中P → 屈中P → OD風破刃 → 前中P → 五黄殺","tags":["画面中央"]},{"fav":false,"id":"vnwhqb","k":"2","n":"","off":[],"r":"立中P → 屈中P → OD風破刃 → 前中P → 五黄殺 → 暗剣殺","tags":["画面中央"]},{"fav":false,"id":"mcslri","k":"3","n":"","off":[],"r":"立中P → 屈中P → OD風破刃 → 前中P → 五黄殺 → 歳破衝 → 暗剣殺 → 中風破刃","tags":["画面中央"]},{"fav":false,"id":"ibt197","k":"0","n":"前ステ+5F・シミー不可。","off":[],"r":"立中P → 屈中P → OD風破刃 → 引き大K → 強天穿輪","tags":["画面端"]},{"fav":false,"id":"hebfsb","k":"1+","n":"中風破刃〆で+6Fとなり、一部キャラのSA1詐欺が可能。","off":[],"r":"立中P → 屈中P → OD風破刃 → 引き大K → 五黄殺 → 暗剣殺","tags":["画面端"]},{"fav":false,"id":"rpntan","k":"","n":"以降は立中P始動と同様にOD風破刃やCDRへ。","off":[],"r":"J中K or J大K → 立中P → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"91nn6t","k":"","n":"弾・コマ投げを飛んだ時（パニカン確定）。","off":[],"r":"ジャンプ攻撃 → 屈大P or 前大P → …","tags":[]},{"fav":false,"id":"5vsoti","k":"","n":"基本。 ガード時+6F。最速投げはスカるので1〜2F遅らせる。","off":[],"r":"DR立中P → 屈大P → OD風破刃 → 引き大K → 五黄殺","tags":[]},{"fav":false,"id":"bdyri1","k":"","n":"ヒット確認時（またはCDRルートへ）。 ガード時+6F。最速投げはスカるので1〜2F遅らせる。","off":[],"r":"DR立中P → 屈大P → …","tags":[]},{"fav":false,"id":"hqqkgt","k":"","n":"近め。","off":[],"r":"DR立中K → 立中P → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"etwav9","k":"","n":"遠め。","off":[],"r":"DR立中K → 屈中P → 中風破刃","tags":[]},{"fav":false,"id":"nfgogb","k":"","n":"カウンター時。","off":[],"r":"DR立中K → 屈大P → OD風破刃 → 引き大K → 五黄殺","tags":[]},{"fav":false,"id":"8ogfxy","k":"0","n":"溜め重視。","off":[],"r":"前ステップ → 屈強P → 強風破刃 → 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"rdvkz0","k":"0","n":"火力重視。","off":[],"r":"前大P → ノーマル暗剣殺 → 立小K → 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"yuspdo","k":"1-2","n":"","off":[],"r":"前大P → 暗剣殺 → 前中P → 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"5fsf7f","k":"3","n":"","off":[],"r":"前大P → 五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 中風破刃","tags":["パニカン"]},{"fav":false,"id":"bo99lq","k":"","n":"ストック0は強天穿輪 or 五黄殺、1以上は暗剣殺まで。","off":[],"r":"前大P → OD風破刃 → 引き大K → 五黄殺(→ 暗剣殺)","tags":["パニカン"]},{"fav":false,"id":"0rcb1t","k":"","n":"基本。","off":[],"r":"屈大P → 中風破刃 → 強天穿輪","tags":["パニカン","壁ドン"]},{"fav":false,"id":"6918bn","k":"","n":"壁が遠い時。","off":[],"r":"立大P → 強風破刃 → 強天穿輪","tags":["パニカン","壁ドン"]},{"fav":false,"id":"aodrqn","k":"0","n":"ストック0最大。ノーマル暗剣殺から強天穿輪が繋がる。","off":[],"r":"屈大P → 五黄殺 → 強天穿輪","tags":["パニカン","壁ドン"]},{"fav":false,"id":"xfhww7","k":"","n":"リーサル。","off":[],"r":"前大P → OD暗剣殺 → DR屈大P → CDR引き大K → 五黄殺 → SA1 or SA3","tags":["パニカン","壁ドン"]},{"fav":false,"id":"jg0ew3","k":"","n":"相手の投げ読みで機能。OD疾空閃からの派生を少し遅らせて蹴り上げを高くするのがコツ。SA1後は前ステ→生ラッシュ立中Pが重なり、画面端まで運べる。","off":[],"r":"J中P → OD疾空閃 → 五黄殺 → SA1","tags":["逆択"]},{"fav":false,"id":"8uuyt8","k":"","n":"前大Pが間に合いにくければ DR屈大P 始動でもOK（ダメージ-100）。","off":[],"r":"DR前大P → 屈大P → OD風破刃 → 引き大K → 強天穿輪 or 五黄殺(→ 暗剣殺)","tags":["パニカン"]},{"fav":false,"id":"hicgod","k":"0-1","n":"リーサル。","off":[],"r":"DR前大P → 屈大P → CDR前大P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → SA3","tags":["パニカン"]},{"fav":false,"id":"440z1s","k":"2","n":"リーサル。","off":[],"r":"DR前大P → 屈大P → CDR前大P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → 暗剣殺 → SA3","tags":["パニカン"]},{"fav":false,"id":"7l3lgo","k":"3","n":"リーサル。","off":[],"r":"DR前大P → 屈大P → CDR前大P → 屈中P → CDR屈大P → 立中P → 屈中P → 五黄殺 → 歳破衝 → 暗剣殺 → 前中P → 五黄殺 → SA3","tags":["パニカン"]},{"fav":false,"id":"tg3i63","k":"","n":"基本。","off":[],"r":"立中P → 立大P → OD風破刃 → 引き大K → 強天穿輪 or 五黄殺(→ 暗剣殺)","tags":["パニカン"]},{"fav":false,"id":"cs09r6","k":"","n":"リーサル。キャンセルラッシュ共通ルートへ。","off":[],"r":"立中P → 立大P → CDR屈大P → …","tags":["パニカン"]},{"fav":false,"id":"td4yne","k":"","n":"リーサル時は 屈中P → 前中P → CDR屈大P → … でSA3へ。","off":[],"r":"屈中P → 前中P → OD風破刃 → 引き大K → 五黄殺 → 暗剣殺","tags":["パニカン"]},{"fav":false,"id":"0hausy","k":"","n":"遠いとスカるので注意。","off":[],"r":"立大K → 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"z812nq","k":"","n":"遠くても繋がる。","off":[],"r":"立大K → SA1","tags":["パニカン"]}],"hi":["五黄殺","暗剣殺","歳破衝"],"id":"juri","moves":[{"a":"","c":"→↓↘P","cat":"必殺技","d":"","id":"m0","n":"天穿輪"},{"a":"","c":"↓↙←K","cat":"必殺技","d":"","id":"m1","n":"風破刃"},{"a":"","c":"↓↘→弱K","cat":"必殺技","d":"弱K","id":"m2","n":"歳破衝"},{"a":"","c":"↓↘→中K","cat":"必殺技","d":"中K","id":"m3","n":"暗剣殺"},{"a":"","c":"↓↘→強K","cat":"必殺技","d":"強K","id":"m4","n":"五黄殺"},{"a":"","c":"J↓↙←K","cat":"必殺技","d":"","id":"m5","n":"疾空閃"},{"a":"","c":"疾空閃中にK","cat":"必殺技","d":"","id":"m6","n":"死連閃"},{"a":"狂背掌","c":"→中P","cat":"特殊技","d":"","id":"m7","n":"前中P"},{"a":"殲廻脚","c":"→中K","cat":"特殊技","d":"","id":"m8","n":"前中K"},{"a":"連剋脚","c":"→強P","cat":"特殊技","d":"","id":"m9","n":"前大P"},{"a":"鉤鎌斬","c":"←強K","cat":"特殊技","d":"","id":"m10","n":"引き大K"},{"a":"死紋蹴","c":"中P→←強P→強P","cat":"特殊技","d":"","id":"m11","n":"立中Pタゲコン"},{"a":"殺界風破斬","c":"↓↘→↓↘→弱K","cat":"SA","d":"","id":"m12","n":"SA1"},{"a":"風水エンジン","c":"↓↙←↓↙←中P","cat":"SA","d":"","id":"m13","n":"SA2"},{"a":"回旋断界落","c":"↓↙←↓↙←強K","cat":"SA","d":"","id":"m14","n":"SA3"}],"name":"ジュリ","order":7,"stockMax":3,"stockName":"風破ストック"},{"chapters":[],"hi":[],"id":"c08","moves":[],"name":"ケン","order":8,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c09","moves":[],"name":"ブランカ","order":9,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c10","moves":[],"name":"ダルシム","order":10,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c11","moves":[],"name":"E.本田","order":11,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c12","moves":[],"name":"ディージェイ","order":12,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c13","moves":[],"name":"マノン","order":13,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c14","moves":[],"name":"マリーザ","order":14,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c15","moves":[],"name":"JP","order":15,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c16","moves":[],"name":"ザンギエフ","order":16,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c17","moves":[],"name":"リリー","order":17,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c18","moves":[],"name":"キャミィ","order":18,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c19","moves":[],"name":"ラシード","order":19,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c20","moves":[],"name":"A.K.I.","order":20,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c21","moves":[],"name":"エド","order":21,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c22","moves":[],"name":"豪鬼","order":22,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c23","moves":[],"name":"ベガ","order":23,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c24","moves":[],"name":"テリー","order":24,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c25","moves":[],"name":"舞","order":25,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c26","moves":[],"name":"エレナ","order":26,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c27","moves":[],"name":"サガット","order":27,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c28","moves":[],"name":"C.ヴァイパー","order":28,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c29","moves":[],"name":"アレックス","order":29,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c30","moves":[],"name":"イングリッド","order":30,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c31","moves":[],"name":"ヤスミン","order":31,"stockMax":3,"stockName":""},{"chapters":[],"hi":[],"id":"c32","moves":[],"name":"アルジュン","order":32,"stockMax":3,"stockName":""},{"combos":[],"hi":[],"id":"c33","moves":[],"name":"ティファ","order":33,"stockMax":3,"stockName":""},{"combos":[],"hi":[],"id":"c34","moves":[],"name":"ボシュ","order":34,"stockMax":3,"stockName":""}]</script>
+<script type="application/json" id="seed">[{"hi":[],"id":"c01","moves":[],"name":"リュウ","order":1,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c02","moves":[],"name":"ルーク","order":2,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c03","moves":[],"name":"ジェイミー","order":3,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c04","moves":[],"name":"春麗","order":4,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c05","moves":[],"name":"ガイル","order":5,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c06","moves":[],"name":"キンバリー","order":6,"stockMax":3,"stockName":"","combos":[]},{"combos":[{"fav":false,"id":"z3b74v","k":"","n":"締め後はラッシュ立中Pが重なるが、投げは埋まらない。","off":[],"r":"↓弱P×3 > 強天穿輪","tags":[]},{"fav":false,"id":"8hppv1","k":"","n":"締め後はラッシュ立中Pが重なるが、投げは埋まらない。","off":[],"r":"↓弱K > ↓弱P×2 > 強天穿輪","tags":[]},{"fav":false,"id":"zf9aq9","k":"","n":"相手の連携への暴れで屈小Pがスカりそうな時に有効。 締め後はラッシュ立中Pが重なるが、投げは埋まらない。","off":[],"r":"↓弱K > 弱P > 弱K > 強天穿輪","tags":[]},{"fav":false,"id":"i0elg5","k":"","n":"強よりダメージが240下がる代わりに、ラッシュから投げが埋まる。","off":[],"r":"↓弱P×3 > 弱天穿輪","tags":["起き攻め"]},{"fav":false,"id":"wwts0c","k":"","n":"風破ストック+1。前ステから起き攻め可（その場受け身時はシミーが遅らせグラップに吸われる点に注意）。","off":[],"r":"↓弱P×3 > 中風破刃","tags":["起き攻め"]},{"fav":false,"id":"vq6gny","k":"","n":"風破ストック+1。前ステから起き攻め可（その場受け身時はシミーが遅らせグラップに吸われる点に注意）。","off":[],"r":"↓弱K > ↓弱P×2 > 中風破刃","tags":["起き攻め"]},{"fav":false,"id":"0mtsxp","k":"0","n":"ラッシュ立中P埋まり（投げ不可）。ストック温存向き。","off":[],"r":"弱P×2 > OD風破刃 > →中P > 強天穿輪","tags":[]},{"fav":false,"id":"6phzfd","k":"0","n":"運び優秀。ラッシュから打撃・投げ両方が埋まり、前ステから打撃も重なる。","off":[],"r":"弱P×2 > OD風破刃 > →中P > 強化五黄殺","tags":[]},{"fav":false,"id":"f8mwt9","k":"0","n":"カウンター時。","off":[],"r":"弱P > ↓中P > OD風破刃 > …","tags":[]},{"fav":false,"id":"yv4e6r","k":"1+","n":"少し遅らせ前ステ→少し歩き立中Pで打撃・投げ・シミー可（難しければ前ステ2回で+1F）。","off":[],"r":"弱P×3 > OD風破刃 > →中P > 強化五黄殺 > 暗剣殺","tags":[]},{"fav":false,"id":"ur36kf","k":"0-2","n":"ストック1以上ならSA1後にK長押しで火力アップ。","off":[],"r":"弱P×3 > CDR弱P > ↓強P > CDR→強P > [中P+←強P+強P] > SA1","tags":[]},{"fav":false,"id":"0fbz3m","k":"3","n":"五黄殺だけコマンド入力、後はKを「強→弱→中」の順に押すだけで派生。最後を前中Pにすると約10伸びるが難しいので中足推奨。","off":[],"r":"弱P×3 > CDR弱P > ↓強P > CDR↓強P > 中P > ↓中P > 五黄殺 > 歳破衝 > 暗剣殺 > ↓中K > SA1","tags":[]},{"fav":false,"id":"2j35wh","k":"0","n":"","off":[],"r":"弱P×3 > CDR > 弱P > ↓強P > CDR→強P > ↓中P > 五黄殺 > SA3","tags":[]},{"fav":false,"id":"o20q14","k":"1","n":"","off":[],"r":"弱P×3 > CDR > 弱P > ↓強P > CDR→強P > ↓中P > 強化五黄殺(2段目) > SA3","tags":[]},{"fav":false,"id":"9z5dz5","k":"2","n":"","off":[],"r":"弱P×3 > CDR > 弱P > ↓強P > CDR→強P > ↓中P > 強化五黄殺 > 暗剣殺 > SA3","tags":[]},{"fav":false,"id":"28p0j3","k":"3","n":"","off":[],"r":"弱P×3 > CDR > 弱P > ↓強P > CDR > ↓強P > 中P > ↓中P > 強化五黄殺 > 歳破衝 > 暗剣殺 > →中P > 五黄殺 > SA3","tags":[]},{"fav":false,"id":"kmivgz","k":"","n":"ジュリで一番使う基本コンボ。前ステから打撃・投げ・少し歩きシミー可（その場起き上がりには垂直ジャンプや最速後ろ下がりでシミー）。近いとガード時に確反なので先端当てを意識。","off":[],"r":"↓中K or 強P > 中風破刃","tags":[]},{"fav":false,"id":"e2pycy","k":"0","n":"前ステ起き攻め。 始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 > CDR↓強P > 中P > ↓中P > 中風破刃","tags":[]},{"fav":false,"id":"scne42","k":"1","n":"中風破刃と同じ起き攻め状況で、火力・運びアップ。 始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 > CDR↓強P > 中P > ↓中P > 強化五黄殺","tags":[]},{"fav":false,"id":"dkv9cp","k":"2-3","n":"少し遅らせ前ステ→少し歩きで起き攻め。 始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 > CDR↓強P > 中P > ↓中P > 強化五黄殺 > 暗剣殺","tags":[]},{"fav":false,"id":"ywere6","k":"0-2","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 > CDR↓強P > 中P > ↓中P > CDR↓強P > [中P+←強P+強P] > SA1(長押し)","tags":[]},{"fav":false,"id":"hc7xm9","k":"3","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 > CDR↓強P > 中P > ↓中P > CDR↓強P > 中P > ↓中P > 五黄殺 > 歳破衝 > 暗剣殺 > ↓中K > SA1","tags":[]},{"fav":false,"id":"2xjhla","k":"0-1","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 > CDR↓強P > 中P > ↓中P > CDR↓強P > 中P > ↓中P > 五黄殺 > SA3","tags":[]},{"fav":false,"id":"obejyf","k":"2","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 > CDR↓強P > 中P > ↓中P > CDR↓強P > 中P > ↓中P > 強化五黄殺 > 暗剣殺 > SA3","tags":[]},{"fav":false,"id":"lleol2","k":"3","n":"始動技は中足・立大P・前大P・立中P・屈中Pのどれでも。","off":[],"r":"始動技 > CDR↓強P > 中P > ↓中P > CDR↓強P > 中P > ↓中P > 強化五黄殺 > 歳破衝 > 暗剣殺 > →中P > 五黄殺 > SA3","tags":[]},{"fav":false,"id":"oixeax","k":"","n":"ガード時。距離が離れて確反なし。","off":[],"r":"→強P > 弱風破刃","tags":["ヒット確認"]},{"fav":false,"id":"s1lr4y","k":"0","n":"ヒット時。","off":[],"r":"→強P > OD風破刃 > ←強K > 強天穿輪","tags":["ヒット確認"]},{"fav":false,"id":"belyn6","k":"1+","n":"ヒット時。","off":[],"r":"→強P > OD風破刃 > ←強K > 五黄殺 > 暗剣殺","tags":["ヒット確認"]},{"fav":false,"id":"0mt0fa","k":"2+","n":"ヒット時。起き攻め可。","off":[],"r":"中・大攻撃 > 五黄殺 > 暗剣殺","tags":["ヒット確認"]},{"fav":false,"id":"16lni4","k":"2+","n":"ガード時。-3Fで確反なし、Dゲージ回収。","off":[],"r":"中・大攻撃 > 五黄殺 > 歳破衝","tags":["ヒット確認"]},{"fav":false,"id":"xyq2w0","k":"3","n":"ガード時は歳破衝止めで確反なし。","off":[],"r":"↓中K・強P・→強P > 五黄殺 > 歳破衝 > 暗剣殺 > →中P > 中風破刃","tags":[]},{"fav":false,"id":"irgc86","k":"","n":"ガード時は歳破衝。","off":[],"r":"五黄殺 > 暗剣殺","tags":[]},{"fav":false,"id":"znxcux","k":"","n":"ヒット確認できれば。補正がなく高火力。","off":[],"r":"五黄殺 > SA3","tags":[]},{"fav":false,"id":"g3nl2m","k":"","n":"基本。前ステ少し歩きで起き攻め。","off":[],"r":"中P > ↓中P > 中風破刃","tags":[]},{"fav":false,"id":"roocum","k":"0","n":"強天穿輪締めはストック1保持、五黄殺締めは運びが長く前ステ打撃が重なる。","off":[],"r":"中P > ↓中P > OD風破刃 > →中P > 強天穿輪 or 五黄殺","tags":["画面中央"]},{"fav":false,"id":"mr7ih8","k":"1","n":"","off":[],"r":"中P > ↓中P > OD風破刃 > →中P > 五黄殺","tags":["画面中央"]},{"fav":false,"id":"vnwhqb","k":"2","n":"","off":[],"r":"中P > ↓中P > OD風破刃 > →中P > 五黄殺 > 暗剣殺","tags":["画面中央"]},{"fav":false,"id":"mcslri","k":"3","n":"","off":[],"r":"中P > ↓中P > OD風破刃 > →中P > 五黄殺 > 歳破衝 > 暗剣殺 > 中風破刃","tags":["画面中央"]},{"fav":false,"id":"ibt197","k":"0","n":"前ステ+5F・シミー不可。","off":[],"r":"中P > ↓中P > OD風破刃 > ←強K > 強天穿輪","tags":["画面端"]},{"fav":false,"id":"hebfsb","k":"1+","n":"中風破刃〆で+6Fとなり、一部キャラのSA1詐欺が可能。","off":[],"r":"中P > ↓中P > OD風破刃 > ←強K > 五黄殺 > 暗剣殺","tags":["画面端"]},{"fav":false,"id":"rpntan","k":"","n":"以降は立中P始動と同様にOD風破刃やCDRへ。","off":[],"r":"J中K or J強K > 中P > ↓中P > 中風破刃","tags":[]},{"fav":false,"id":"91nn6t","k":"","n":"弾・コマ投げを飛んだ時（パニカン確定）。","off":[],"r":"ジャンプ攻撃 > ↓強P or →強P > …","tags":[]},{"fav":false,"id":"5vsoti","k":"","n":"基本。 ガード時+6F。最速投げはスカるので1〜2F遅らせる。","off":[],"r":"DR中P > ↓強P > OD風破刃 > ←強K > 五黄殺","tags":[]},{"fav":false,"id":"bdyri1","k":"","n":"ヒット確認時（またはCDRルートへ）。 ガード時+6F。最速投げはスカるので1〜2F遅らせる。","off":[],"r":"DR中P > ↓強P > …","tags":[]},{"fav":false,"id":"hqqkgt","k":"","n":"近め。","off":[],"r":"DR中K > 中P > ↓中P > 中風破刃","tags":[]},{"fav":false,"id":"etwav9","k":"","n":"遠め。","off":[],"r":"DR中K > ↓中P > 中風破刃","tags":[]},{"fav":false,"id":"nfgogb","k":"","n":"カウンター時。","off":[],"r":"DR中K > ↓強P > OD風破刃 > ←強K > 五黄殺","tags":[]},{"fav":false,"id":"8ogfxy","k":"0","n":"溜め重視。","off":[],"r":"前ステップ > ↓強P > 強風破刃 > 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"rdvkz0","k":"0","n":"火力重視。","off":[],"r":"→強P > ノーマル暗剣殺 > 弱K > 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"yuspdo","k":"1-2","n":"","off":[],"r":"→強P > 暗剣殺 > →中P > 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"5fsf7f","k":"3","n":"","off":[],"r":"→強P > 五黄殺 > 歳破衝 > 暗剣殺 > →中P > 中風破刃","tags":["パニカン"]},{"fav":false,"id":"bo99lq","k":"","n":"ストック0は強天穿輪 or 五黄殺、1以上は暗剣殺まで。","off":[],"r":"→強P > OD風破刃 > ←強K > 五黄殺(→ 暗剣殺)","tags":["パニカン"]},{"fav":false,"id":"0rcb1t","k":"","n":"基本。","off":[],"r":"↓強P > 中風破刃 > 強天穿輪","tags":["パニカン","壁ドン"]},{"fav":false,"id":"6918bn","k":"","n":"壁が遠い時。","off":[],"r":"強P > 強風破刃 > 強天穿輪","tags":["パニカン","壁ドン"]},{"fav":false,"id":"aodrqn","k":"0","n":"ストック0最大。ノーマル暗剣殺から強天穿輪が繋がる。","off":[],"r":"↓強P > 五黄殺 > 強天穿輪","tags":["パニカン","壁ドン"]},{"fav":false,"id":"xfhww7","k":"","n":"リーサル。","off":[],"r":"→強P > OD暗剣殺 > DR↓強P > CDR←強K > 五黄殺 > SA1 or SA3","tags":["パニカン","壁ドン"]},{"fav":false,"id":"jg0ew3","k":"","n":"相手の投げ読みで機能。OD疾空閃からの派生を少し遅らせて蹴り上げを高くするのがコツ。SA1後は前ステ→生ラッシュ立中Pが重なり、画面端まで運べる。","off":[],"r":"J中P > OD疾空閃 > 五黄殺 > SA1","tags":["逆択"]},{"fav":false,"id":"8uuyt8","k":"","n":"前大Pが間に合いにくければ DR屈大P 始動でもOK（ダメージ-100）。","off":[],"r":"DR→強P > ↓強P > OD風破刃 > ←強K > 強天穿輪 or 五黄殺(→ 暗剣殺)","tags":["パニカン"]},{"fav":false,"id":"hicgod","k":"0-1","n":"リーサル。","off":[],"r":"DR→強P > ↓強P > CDR→強P > ↓中P > CDR↓強P > 中P > ↓中P > 五黄殺 > SA3","tags":["パニカン"]},{"fav":false,"id":"440z1s","k":"2","n":"リーサル。","off":[],"r":"DR→強P > ↓強P > CDR→強P > ↓中P > CDR↓強P > 中P > ↓中P > 五黄殺 > 暗剣殺 > SA3","tags":["パニカン"]},{"fav":false,"id":"7l3lgo","k":"3","n":"リーサル。","off":[],"r":"DR→強P > ↓強P > CDR→強P > ↓中P > CDR↓強P > 中P > ↓中P > 五黄殺 > 歳破衝 > 暗剣殺 > →中P > 五黄殺 > SA3","tags":["パニカン"]},{"fav":false,"id":"tg3i63","k":"","n":"基本。","off":[],"r":"中P > 強P > OD風破刃 > ←強K > 強天穿輪 or 五黄殺(→ 暗剣殺)","tags":["パニカン"]},{"fav":false,"id":"cs09r6","k":"","n":"リーサル。キャンセルラッシュ共通ルートへ。","off":[],"r":"中P > 強P > CDR↓強P > …","tags":["パニカン"]},{"fav":false,"id":"td4yne","k":"","n":"リーサル時は 屈中P → 前中P → CDR屈大P → … でSA3へ。","off":[],"r":"↓中P > →中P > OD風破刃 > ←強K > 五黄殺 > 暗剣殺","tags":["パニカン"]},{"fav":false,"id":"0hausy","k":"","n":"遠いとスカるので注意。","off":[],"r":"強K > 強天穿輪","tags":["パニカン"]},{"fav":false,"id":"z812nq","k":"","n":"遠くても繋がる。","off":[],"r":"強K > SA1","tags":["パニカン"]}],"hi":["五黄殺","暗剣殺","歳破衝"],"id":"juri","moves":[{"a":"","c":"→↓↘P","cat":"必殺技","d":"","id":"m0","n":"天穿輪"},{"a":"","c":"↓↙←K","cat":"必殺技","d":"","id":"m1","n":"風破刃"},{"a":"","c":"↓↘→弱K","cat":"必殺技","d":"弱K","id":"m2","n":"歳破衝"},{"a":"","c":"↓↘→中K","cat":"必殺技","d":"中K","id":"m3","n":"暗剣殺"},{"a":"","c":"↓↘→強K","cat":"必殺技","d":"強K","id":"m4","n":"五黄殺"},{"a":"","c":"J↓↙←K","cat":"必殺技","d":"","id":"m5","n":"疾空閃"},{"a":"","c":"疾空閃中にK","cat":"必殺技","d":"","id":"m6","n":"死連閃"},{"a":"狂背掌","c":"→中P","cat":"特殊技","d":"","id":"m7","n":"→中P"},{"a":"殲廻脚","c":"→中K","cat":"特殊技","d":"","id":"m8","n":"→中K"},{"a":"連剋脚","c":"→強P","cat":"特殊技","d":"","id":"m9","n":"→強P"},{"a":"鉤鎌斬","c":"←強K","cat":"特殊技","d":"","id":"m10","n":"←強K"},{"a":"殺界風破斬","c":"↓↘→↓↘→弱K","cat":"SA","d":"","id":"m12","n":"SA1"},{"a":"風水エンジン","c":"↓↙←↓↙←中P","cat":"SA","d":"","id":"m13","n":"SA2"},{"a":"回旋断界落","c":"↓↙←↓↙←強K","cat":"SA","d":"","id":"m14","n":"SA3"}],"name":"ジュリ","order":7,"stockMax":3,"stockName":"風破ストック"},{"hi":[],"id":"c08","moves":[],"name":"ケン","order":8,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c09","moves":[],"name":"ブランカ","order":9,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c10","moves":[],"name":"ダルシム","order":10,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c11","moves":[],"name":"E.本田","order":11,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c12","moves":[],"name":"ディージェイ","order":12,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c13","moves":[],"name":"マノン","order":13,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c14","moves":[],"name":"マリーザ","order":14,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c15","moves":[],"name":"JP","order":15,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c16","moves":[],"name":"ザンギエフ","order":16,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c17","moves":[],"name":"リリー","order":17,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c18","moves":[],"name":"キャミィ","order":18,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c19","moves":[],"name":"ラシード","order":19,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c20","moves":[],"name":"A.K.I.","order":20,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c21","moves":[],"name":"エド","order":21,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c22","moves":[],"name":"豪鬼","order":22,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c23","moves":[],"name":"ベガ","order":23,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c24","moves":[],"name":"テリー","order":24,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c25","moves":[],"name":"舞","order":25,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c26","moves":[],"name":"エレナ","order":26,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c27","moves":[],"name":"サガット","order":27,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c28","moves":[],"name":"C.ヴァイパー","order":28,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c29","moves":[],"name":"アレックス","order":29,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c30","moves":[],"name":"イングリッド","order":30,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c31","moves":[],"name":"ヤスミン","order":31,"stockMax":3,"stockName":"","combos":[]},{"hi":[],"id":"c32","moves":[],"name":"アルジュン","order":32,"stockMax":3,"stockName":"","combos":[]},{"combos":[],"hi":[],"id":"c33","moves":[],"name":"ティファ","order":33,"stockMax":3,"stockName":""},{"combos":[],"hi":[],"id":"c34","moves":[],"name":"ボシュ","order":34,"stockMax":3,"stockName":""}]</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -225,25 +238,51 @@ const IC={lock:'<svg class="ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14
 const CATS=['必殺技','特殊技','SA','その他'];
 
 /* ---------- 文字列処理 ---------- */
-const normRoute=r=>String(r).split(/(\{[^}]*\})/).map((p,i)=>i%2?p:p.replace(/\s*(?:→|->|＞|>)\s*/g,' → ').replace(/\(\s*→\s*/g,'(→ ')).join('').trim();
-function split(r){const o=[];let d=0,cur='';r=String(r||'');for(let i=0;i<r.length;i++){const ch=r[i];if('(（{'.includes(ch))d++;if(')）}'.includes(ch))d--;if(!d&&r.startsWith(' → ',i)){o.push(cur);cur='';i+=2;continue}cur+=ch}o.push(cur);return o.map(s=>s.trim()).filter(Boolean).flatMap(t=>{const m=t.match(/^(CDR|DR)(\S.*)$/);return m?[m[1],m[2]]:[t]})}
+const DIRS='↖↑↗←→↙↓↘';
+const NUMDIR={1:'↙',2:'↓',3:'↘',4:'←',5:'',6:'→',7:'↖',8:'↑',9:'↗'};
+const PFX={立:'',近:'',遠:'',屈:'↓',前:'→',引き:'←',引:'←',後ろ:'←',後:'←'};
+const STRN={小:'弱',弱:'弱',中:'中',大:'強',強:'強'};
+const NRX=/^(J)?([↖↑↗←→↙↓↘])?(弱|中|強)(P|K)$/;
+function nzNormal(p){
+  const m=p.match(/^(CDR|DR)?(.*)$/);const pre=m[1]||'';let x=m[2],tail='';
+  const tm=x.match(/(?:×\d+|[（(][^)）]*[)）])+$/);if(tm){tail=tm[0];x=x.slice(0,tm.index)}
+  let k;
+  if(k=x.match(/^(J)?(小|中|大)足$/))x=(k[1]||'')+'↓'+STRN[k[2]]+'K';
+  else if(k=x.match(/^(J)?(立|近|遠|屈|前|引き|引|後ろ|後|[1-9])?(小|中|大|弱|強)(P|K)$/))x=(k[1]||'')+(k[2]?(/\d/.test(k[2])?NUMDIR[k[2]]:PFX[k[2]]):'')+STRN[k[3]]+k[4];
+  return pre+x+tail;
+}
+function nzToken(t){t=t.trim();const m=t.match(/^(CDR|DR)?\[(.+)\](.*)$/);if(m)return (m[1]||'')+'['+m[2].split(/\s*[+＋]\s*/).map(nzNormal).join('+')+']'+m[3];
+  return t.split(/\s+or\s+/).map(u=>u.split('・').map(nzNormal).join('・')).join(' or ')}
+function normRoute(r){
+  r=String(r).replace(/\r?\n/g,' ').trim();
+  const prot=[];r=r.replace(/\{[^}]*\}/g,z=>{prot.push(z);return '\u0000'+(prot.length-1)+'\u0000'});
+  r=r.replace(/\s*(?:->|＞|>)\s*/g,' > ').replace(/\s+→\s+/g,' > ');
+  r=splitRaw(r).map(nzToken).join(' > ');
+  return r.replace(/\u0000(\d+)\u0000/g,(z,i)=>prot[+i]).trim();
+}
+function splitRaw(r){const o=[];let d=0,cur='';for(let i=0;i<r.length;i++){const ch=r[i];if('(（{['.includes(ch))d++;if(')）}]'.includes(ch))d--;if(!d&&r.startsWith(' > ',i)){o.push(cur);cur='';i+=2;continue}cur+=ch}o.push(cur);return o.map(s=>s.trim()).filter(Boolean)}
+function split(r){return splitRaw(String(r||'')).flatMap(t=>{const m=t.match(/^(CDR|DR)(\S.*)$/);return m?[m[1],m[2]]:[t]})}
+const isTC=t=>/^\[.+\]/.test(t);
+const tcParts=t=>{const m=t.match(/^\[(.+)\]/);return m?m[1].split('+'):[]};
 const strip=t=>t.replace(/\{.*?\}/g,'').replace(/[（(].*?[)）]/g,'').trim();
 const PRE=/^(強化|ノーマル|弱|中|強|OD|EX)/;
 const bare=t=>strip(t).replace(/×\d+/,'').replace(PRE,'');
 
 /* ---------- コマンド変換 ---------- */
 const GL={CDR:'中P中K',DR:'中P中K→→',前ステップ:'→→',前ステ:'→→',インパクト:'強P強K',小足:'↓弱K',中足:'↓中K',大足:'↓強K'};
-const DIR={J:'J',屈:'↓',立:'',近:'',遠:'',前:'→',引き:'←',引:'←'};
+const DIR={J:'J',屈:'↓',立:'',近:'',遠:'',前:'→',引き:'←',引:'←',後ろ:'←',後:'←'};
 const STR={小:'弱',弱:'弱',中:'中',大:'強',強:'強'};
 const mvOf=(c,n)=>(c.moves||[]).find(m=>m.n===n||(m.a&&m.a===n))||null;
 function one(c,t,prev){
   const ex=t.match(/\{(.*?)\}/);if(ex)return ex[1];
+  if(isTC(t)){const ps=tcParts(t).map(p=>one(c,p,''));return ps.every(Boolean)?ps.join(' ・ '):''}
   let x=strip(t);const r=(x.match(/×\d+/)||[''])[0];x=x.replace(/×\d+/,'');
   const h=/長押し/.test(t)?' 長押し':'';
   const pv=mvOf(c,prev);
   let v=mvOf(c,x);if(v){if(v.d&&pv&&pv.d)return '派生 '+v.d;return v.c+r+h}
   if(GL[x])return GL[x]+r+h;
-  let m=x.match(/^(J|屈|立|近|遠|前|引き|引)?(小|中|大|弱|強)(P|K)$/);
+  if(NRX.test(x))return x+r+h;
+  let m=x.match(/^(J|屈|立|近|遠|前|引き|引|後ろ|後)?(小|中|大|弱|強)(P|K)$/);
   if(m)return DIR[m[1]||'立']+STR[m[2]]+m[3]+r;
   m=x.match(/^(強化|ノーマル|弱|中|強|OD|EX)?(.+)$/);const p=m[1]||'';v=mvOf(c,m[2]);
   if(!v)return '';
@@ -254,7 +293,7 @@ function one(c,t,prev){
   return f+h;
 }
 function toks(c,r){let prev='';return split(r).map(t=>{const cm=t.split(' or ').map(u=>one(c,u,prev)).filter(Boolean).join(' / ');prev=bare(t);return[t.replace(/\{.*?\}/g,''),cm]})}
-function cls(c,t){const s=strip(t),b=bare(t),mv=mvOf(c,b);
+function cls(c,t){if(isTC(t))return 'tc';const s=strip(t),b=bare(t),mv=mvOf(c,b);
   if(/^(CDR|DR)$/.test(s))return 'rush';if(/^SA\d/.test(s)||(mv&&mv.cat==='SA'))return 'sa';if(/^(OD|EX)/.test(s))return 'od';
   if((c.hi||[]).some(h=>s.includes(h)))return 'st';if(mv&&mv.cat==='必殺技')return 'sp';
   if(s==='…'||s==='始動技'||s==='...')return 'x';return ''}
@@ -269,11 +308,11 @@ const ALLTAGS=TAGCAT.flatMap(x=>x[1]),PICK=['ストック','状況'];
 const OLDTAG={インパクト:'パニカン',シミー後:'パニカン',投げ抜け狩り:'パニカン',ストック貯め:'起き攻め'};
 function starterOf(r){const t=split(r);if(!t.length)return '';const f=t[0];
   if(f==='DR')return '生ラッシュ始動';
-  const s=strip(f).replace(/×\d+/,'').split(' or ')[0].split('・')[0];
+  let s=strip(f).replace(/×\d+/,'').split(' or ')[0].split('・')[0];if(isTC(s))s=tcParts(s)[0]||'';
   if(/^(J|ジャンプ)/.test(s))return 'ジャンプ始動';
-  if(/^(屈|立|近|遠)?(小|弱)[PK]$|^小足$/.test(s))return '小技始動';
-  if(/^(屈|立|近|遠|前|引き|引)?中[PK]$|^中足$/.test(s))return '中攻撃始動';
-  if(/^(屈|立|近|遠|前|引き|引)?(大|強)[PK]$|^大足$/.test(s))return '大攻撃始動';
+  if(/^[↖↑↗←→↙↓↘]?弱[PK]$/.test(s))return '小技始動';
+  if(/^[↖↑↗←→↙↓↘]?中[PK]$/.test(s))return '中攻撃始動';
+  if(/^[↖↑↗←→↙↓↘]?強[PK]$/.test(s))return '大攻撃始動';
   return curMoveCat&&curMoveCat(s)==='必殺技'?'必殺技始動':''}
 let curMoveCat=null;
 function autoTags(c,r,k){
@@ -346,7 +385,7 @@ function fix(c){
     const pre=(g.g?'【'+g.g+'】':'')+(g.gn?g.gn+' ':'');
     c.combos.push({id:x.id||uid(),k:x.k||'',r:x.r,n:(pre+(x.n||'')).trim(),tags:ch.t?[ch.t]:[],off:[],lock:!!x.lock,fav:!!x.fav})}}
   delete c.chapters;
-  for(const x of c.combos){x.tags=[...new Set((x.tags||[]).map(t=>OLDTAG[t]||t).filter(t=>ALLTAGS.includes(t)))];x.off=x.off||[]}
+  for(const x of c.combos){if(/ → /.test(x.r)||/(屈|立|小足|中足|大足|[小大][PK])/.test(x.r))x.r=normRoute(x.r.replace(/ → /g,' > '));x.tags=[...new Set((x.tags||[]).map(t=>OLDTAG[t]||t).filter(t=>ALLTAGS.includes(t)))];x.off=x.off||[]}
   return c;
 }
 
@@ -386,7 +425,7 @@ function match(c,x){
   if(st.q&&!(x.r+' '+(x.n||'')+' '+tagsOf(c,x).join(' ')).toLowerCase().includes(st.q))return false;
   return true;
 }
-function routeHTML(c,r){return toks(c,r).map(([m,cm])=>{const nm=`<b>${esc(m)}</b>`;const inner=ui.v==='name'||!cm?nm:ui.v==='cmd'?`<b>${esc(cm)}</b>`:nm+`<i>${esc(cm)}</i>`;return `<span class="m ${cls(c,m)}">${inner}</span>`}).join('<span class="ar">▶</span>')}
+function routeHTML(c,r){return toks(c,r).map(([m,cm])=>{if(isTC(m))return `<span class="m tc"><b>${esc(tcParts(m).join(' ・ '))}</b><i>タゲコン${esc(m.replace(/^\[.+\]/,''))}</i></span>`;const nm=`<b>${esc(m)}</b>`;const same=!cm||cm===strip(m);const inner=ui.v==='name'||same?nm:ui.v==='cmd'?`<b>${esc(cm)}</b>`:nm+`<i>${esc(cm)}</i>`;return `<span class="m ${cls(c,m)}">${inner}</span>`}).join('<span class="ar">▶</span>')}
 function card(c,x,i){
   const auto=autoTags(c,x.r,x.k);
   const tg=tagsOf(c,x).map(t=>`<button type="button" class="tg ${auto.includes(t)?'':'u'}" data-tag="${esc(t)}">${esc(t)}</button>`).join('');
@@ -451,11 +490,11 @@ function confirmD(msg,ok,label='削除する'){openD('確認',`<p style="margin:
 const clone=c=>JSON.parse(JSON.stringify(c));
 
 /* コンボ編集：技ボタンで組み立て＋タグ */
-const NORMALS=['立小P','立中P','立大P','立小K','立中K','立大K','屈小P','屈中P','屈大P','小足','中足','大足','J小P','J中P','J大P','J小K','J中K','J大K'];
+
 const SYS=['CDR','DR','前ステップ','インパクト','始動技','…'];
 function comboD(c,i){
   const isNew=i==null,x=isNew?{k:'',r:'',n:'',tags:[],off:[]}:c.combos[i];
-  let tk=split(x.r),mod='',orNext=false,tab=c.moves.some(m=>m.cat==='必殺技')?'必殺技':'通常技';
+  let tk=split(x.r),mod='',orNext=false,tab='通常技',dir='',jmp=false,tcMode=false,tcBuf=[];
   let man=[...(x.tags||[])],off=[...(x.off||[])];
   openD(isNew?'コンボを追加':'コンボを編集',`
   <div class="bprev" id="bprev"></div>
@@ -463,7 +502,7 @@ function comboD(c,i){
   <div class="bctl" style="grid-template-columns:auto repeat(4,minmax(0,1fr))"><span class="hint" style="align-self:center;padding-right:4px">強さ</span>${['弱','中','強','OD'].map(s=>`<button type="button" data-mod="${s}" aria-pressed="false">${s}</button>`).join('')}</div>
   <div class="seg" id="btabs"></div>
   <div class="pal" id="bpal"></div>
-  <label>ルート（直接書いてもOK）<textarea name="r" id="froute" rows="2">${esc(x.r)}</textarea></label>
+  <label>ルート（直接書いてもOK・技は > でつなぐ）<textarea name="r" id="froute" rows="2">${esc(x.r)}</textarea></label>
   <div id="tagEd"></div>
   <label>メモ（任意）<textarea name="n" rows="2">${esc(x.n)}</textarea></label>
   <p class="err" id="ferr"></p>`,fd=>{
@@ -473,23 +512,36 @@ function comboD(c,i){
     const d=clone(c);if(isNew)d.combos.push(item);else d.combos[i]=item;put(d);
   });
   const ta=$('froute'),pv=$('bprev');
-  const drawTags=()=>{const auto=autoTags(c,tk.join(' → '),x.k||'');
+  const drawTags=()=>{const auto=autoTags(c,tk.join(' > '),x.k||'');
     $('tagEd').innerHTML=`<p class="hint" style="margin-bottom:6px">自動タグ（タップで外せる）</p><div class="tagEd">${auto.map(t=>`<button type="button" class="tg ${off.includes(t)?'offt':''}" data-at="${esc(t)}">${esc(t)}</button>`).join('')||'<span class="hint">技を入れると付きます</span>'}</div>`+TAGCAT.filter(([g])=>PICK.includes(g)).map(([g,l])=>`<p class="hint" style="margin:10px 0 6px">${g}（タップで選択）</p><div class="tagEd">${l.map(t=>`<button type="button" class="tg ${man.includes(t)?'u on':'offt pick'}" data-mt="${esc(t)}" aria-pressed="${man.includes(t)}">${esc(t)}</button>`).join('')}</div>`).join('')};
-  const draw=()=>{pv.innerHTML=tk.length?tk.map((t,j)=>`<button type="button" class="m ${cls(c,t)}" data-ti="${j}" aria-label="${esc(t)}を消す"><b>${esc(t)}</b></button>`).join('<span class="ar">▶</span>'):'<span class="ph">下の技をタップするとここに並びます</span>';drawTags()};
-  const sync=()=>{ta.value=tk.join(' → ');draw()};
-  const tabs=[['通常技',NORMALS.map(n=>({n}))],...CATS.map(k=>[k,c.moves.filter(m=>m.cat===k)]),['システム',SYS.map(n=>({n}))]].filter(([k,l])=>l.length);
+  const draw=()=>{pv.innerHTML=tk.length?tk.map((t,j)=>`<button type="button" class="m ${cls(c,t)}" data-ti="${j}" aria-label="${esc(t)}を消す"><b>${esc(isTC(t)?tcParts(t).join(' ・ '):t)}</b>${isTC(t)?'<i>タゲコン</i>':''}</button>`).join('<span class="ar">▶</span>'):'<span class="ph">下の技をタップするとここに並びます</span>';drawTags()};
+  const sync=()=>{ta.value=tk.join(' > ');draw()};
+  const tabs=[['通常技',[{n:'_'}]],...CATS.map(k=>[k,c.moves.filter(m=>m.cat===k)]),['システム',SYS.map(n=>({n}))]].filter(([k,l])=>l.length);
+  const drawNormal=()=>{
+    const D=[['↖','↑','↗'],['←','','→'],['↙','↓','↘']].flat();
+    $('bpal').innerHTML=`<div class="np"><div class="dpad">${D.map(d=>`<button type="button" data-dir="${d}" aria-pressed="${dir===d}" aria-label="${d||'ニュートラル'}">${d||'N'}</button>`).join('')}</div>
+    <div class="nbs">${['弱P','中P','強P','弱K','中K','強K'].map(b=>`<button type="button" data-nb="${b}" class="${b.endsWith('P')?'p':'k'}">${(jmp?'J':'')+dir}${b}</button>`).join('')}
+    <button type="button" data-jmp aria-pressed="${jmp}">ジャンプ</button><button type="button" data-tcm aria-pressed="${tcMode}" style="grid-column:span 2">${tcMode?'タゲコン入力中':'タゲコンを作る'}</button></div></div>
+    ${tcMode?`<div class="tcbar"><span>${tcBuf.length?esc(tcBuf.join(' ・ ')):'方向とボタンを2〜3個えらんでね'}</span><button type="button" class="btn sm" data-tcundo>戻す</button><button type="button" class="btn sm pri" data-tcok ${tcBuf.length<2?'disabled':''}>枠に入れる</button></div>`:''}`};
   const drawPal=()=>{$('btabs').innerHTML=tabs.map(([k])=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${k}</button>`).join('');
+    if(tab==='通常技')return drawNormal();
     const l=(tabs.find(t=>t[0]===tab)||tabs[0])[1];
     const k=tab==='SA'?'sa':tab==='必殺技'?'sp':tab==='システム'?'rush':'';
     $('bpal').innerHTML=l.map(m=>`<button type="button" class="${tab==='システム'&&/^(始動技|…)$/.test(m.n)?'aux':k}" data-mv="${esc(m.n)}">${esc(m.n)}${m.a?`<small>${esc(m.a)}</small>`:m.c?`<small>${esc(m.c)}</small>`:''}</button>`).join('')+(c.moves.length?'':'<p class="hint" style="grid-column:1/-1">必殺技やSAはメニューの「技リスト」に登録するとここに出ます。</p>')};
   const setMod=v=>{mod=v;body.querySelectorAll('[data-mod]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mod===mod)))};
   const add=n=>{const mv=mvOf(c,n);let t=n;
-    if(mod&&((mv&&mv.cat!=='特殊技')||(!mv&&!NORMALS.includes(n)&&!SYS.includes(n))))t=mod+n;
+    if(mod&&((mv&&mv.cat!=='特殊技')||(!mv&&!NRX.test(n)&&!SYS.includes(n))))t=mod+n;
     if(orNext&&tk.length)tk[tk.length-1]+=' or '+t;else tk.push(t);
     setMod('');orNext=false;$('bor').setAttribute('aria-pressed','false');sync()};
   body.onclick=e=>{const b=e.target.closest('button');if(!b)return;
     if(b.dataset.mv!=null)return add(b.dataset.mv);
     if(b.dataset.tab){tab=b.dataset.tab;drawPal();return}
+    if(b.dataset.dir!=null){dir=dir===b.dataset.dir?'':b.dataset.dir;drawNormal();return}
+    if(b.dataset.jmp!=null){jmp=!jmp;drawNormal();return}
+    if(b.dataset.tcm!=null){tcMode=!tcMode;tcBuf=[];drawNormal();return}
+    if(b.dataset.tcundo!=null){tcBuf.pop();drawNormal();return}
+    if(b.dataset.tcok!=null){if(tcBuf.length>=2){const t='['+tcBuf.join('+')+']';if(orNext&&tk.length)tk[tk.length-1]+=' or '+t;else tk.push(t);orNext=false;$('bor').setAttribute('aria-pressed','false');tcMode=false;tcBuf=[];sync();drawNormal()}return}
+    if(b.dataset.nb){const t=(jmp?'J':'')+dir+b.dataset.nb;dir='';jmp=false;if(tcMode){if(tcBuf.length<4)tcBuf.push(t);drawNormal()}else{add(t);drawNormal()}return}
     if(b.dataset.mod){setMod(mod===b.dataset.mod?'':b.dataset.mod);return}
     if(b.dataset.rep){if(tk.length){tk[tk.length-1]=tk[tk.length-1].replace(/×\d+$/,'')+b.dataset.rep;sync()}return}
     if(b.dataset.ti!=null){tk.splice(+b.dataset.ti,1);sync();return}
@@ -561,14 +613,13 @@ function exportD(c){
 const FMT_CHAR=`@ジュリ
 @技 必殺技 天穿輪[→↓↘P]
 @技 必殺技 五黄殺[↓↘→強K / 派生 強K]
-@技 特殊技 前大P[→強P] // 連剋脚
-@技 SA SA1[↓↘→↓↘→K]`;
+@技 SA SA1[↓↘→↓↘→K] // 殺界風破斬`;
 const FMT_COMBO=`@ジュリ
-中足 > CDR屈大P > 立中P > 屈中P > 中風破刃 // 前ステ起き攻め
+↓中K > CDR↓強P > 中P > ↓中P > 中風破刃 // 前ステ起き攻め
 
-中足 > CDR屈大P > 立中P > 屈中P > 強化五黄殺 > 暗剣殺 > SA3 // リーサル #ストック2
+↓中K > CDR↓強P > 中P > ↓中P > 強化五黄殺 > 暗剣殺 > SA3 // リーサル #ストック2
 
-立中P > 屈中P > OD風破刃 > 前中P > 五黄殺 #ストック1 #画面中央`;
+弱P×3 > CDR弱P > ↓強P > CDR→強P > [中P+←強P+強P] > SA1 #ストック1`;
 function importD(kind){
   kind=kind||'combo';
   openD('インポート',`
@@ -672,13 +723,14 @@ const PROMPT=`次のコンボ情報を、下の形式のテキストに変換し
 ・タグは行の最後に #タグ名 で書く。使えるのは #ストック1 #ストック2 #ストック3 #画面端 #画面中央 #パニカン #壁ドン #ヒット確認 #起き攻め #確反 #対空 #逆択 だけ。それ以外は書かない
 ・キャンセルラッシュは「CDR」、生ラッシュは「DR」と書く
 ・強さ付きの必殺技は「強天穿輪」「OD風破刃」のように技名の前に付ける
-・通常技は 立中P・屈大P・小足・中足・J大K のように書く
+・通常技は「方向＋ボタン」で書く（例：中P、↓強P、→強K、J強K）。方向は ↖↑↗←→↙↓↘、ボタンは 弱P 中P 強P 弱K 中K 強K
+・ターゲットコンボは [中P+←強P+強P] のように [ ] でまとめる
 
 【コンボ情報】
 （ここに貼る）`;
 function helpHTML(){
-  const RC=[['@ジュリ','1行目は @ のあとにキャラ名。続けて別のキャラも書ける'],['技 > 技 > 技','コンボ1つを1行で。コンボとコンボの間は1行あける'],['技 > 技 // メモ','// の後ろはメモ'],['技 > 技 #ストック2 #画面端','行の最後の #○○ はタグ。使えるタグは下の一覧だけ'],['屈大P{↓強P}','{ } でその技のコマンドを直接指定']];
-  const RK=[['@ジュリ','@ のあとにキャラ名。いなければ新しく作られる'],['@技 必殺技 天穿輪[→↓↘P]','種類は 必殺技／特殊技／SA／その他。[ ] の中がコマンド。必殺技のボタンは強さなしのPかKで書くと、弱・中・強・ODが自動で付く'],['@技 特殊技 前大P[→強P] // 連剋脚','// の後ろは正式名（任意）'],['五黄殺[↓↘→強K / 派生 強K]','派生で出すときのボタン（任意）'],['@強化 五黄殺, 暗剣殺','（任意）紫で目立たせる技']];
+  const RC=[['@ジュリ','1行目は @ のあとにキャラ名。続けて別のキャラも書ける'],['技 > 技 > 技','コンボ1つを1行で。コンボとコンボの間は1行あける'],['技 > 技 // メモ','// の後ろはメモ'],['技 > 技 #ストック2 #画面端','行の最後の #○○ はタグ。使えるタグは下の一覧だけ'],['[中P+←強P+強P]','タゲコン。[ ] の中に方向＋ボタンを + でつなぐ'],['五黄殺{↓↘→強K}','{ } でその技のコマンドを直接指定']];
+  const RK=[['@ジュリ','@ のあとにキャラ名。いなければ新しく作られる'],['@技 必殺技 天穿輪[→↓↘P]','種類は 必殺技／特殊技／SA／その他。[ ] の中がコマンド。必殺技のボタンは強さなしのPかKで書くと、弱・中・強・ODが自動で付く'],['@技 SA SA1[↓↘→↓↘→K] // 殺界風破斬','// の後ろは正式名（任意）。方向＋ボタンで出る特殊技（→強Pなど）は登録しなくてOK'],['五黄殺[↓↘→強K / 派生 強K]','派生で出すときのボタン（任意）'],['@強化 五黄殺, 暗剣殺','（任意）紫で目立たせる技']];
   const rules=R=>`<div class="rules">${R.map(([c,d])=>`<div><code>${esc(c)}</code><span>${esc(d)}</span></div>`).join('')}</div>`;
   return `<div class="help">
   <div class="hero"><b>インポートの書き方</b><p>インポートボタンから「キャラ（技リスト）」と「コンボ」を切り替えて読み込みます。先に「キャラ（技リスト）」で技を登録してから、「コンボ」を読み込みます。技リストにない技があるとエラーになります。</p></div>
@@ -694,7 +746,7 @@ function helpHTML(){
   <p class="hint">タグは下のものだけ使えます。「自動」は技から勝手に付くので書かなくてOK。ストックと状況は自分で付けます（コンボの行の最後に #タグ名）。それ以外のタグを書くとエラーになります。</p>
   <div class="rules">${TAGCAT.map(([g,l])=>`<div><code>${esc(g)}</code><span>${l.map(t=>'#'+esc(t)).join('　')}</span></div>`).join('')}</div>
   <h2>技名の書き方</h2>
-  <ul><li>通常技（立中P・屈大P・小足・中足・J大K など）は技リストに登録しなくてOK。コマンドも自動で付きます</li><li>CDR（キャンセルラッシュ）、DR（生ラッシュ）、前ステップ、インパクトも登録不要。CDR屈大P のようにくっつけてもOK</li><li>必殺技の強さは 弱・中・強・OD を技名の前に（強天穿輪、OD風破刃）</li><li>×2、×3、(長押し)、A or B も使えます</li></ul>
+  <ul><li>通常技は「方向＋ボタン」で書く：中P、↓強P、→強K、J強K。方向は ↖↑↗←→↙↓↘（なしはニュートラル）。登録は不要</li><li>矢印が打ちにくければテンキー表記でもOK：2強P → ↓強P、6強K → →強K（1↙ 2↓ 3↘ 4← 6→ 7↖ 8↑ 9↗）。屈大P・前中P・小足のような書き方も自動で変換されます</li><li>タゲコンは [中P+←強P+強P] のように [ ] でまとめる</li><li>CDR（キャンセルラッシュ）、DR（生ラッシュ）は技の前にくっつけてOK（CDR↓強P）</li><li>必殺技の強さは 弱・中・強・OD を技名の前に（強天穿輪、OD風破刃）</li><li>×2、×3、(長押し)、A or B も使えます</li></ul>
   <h2>AIに変換してもらう</h2>
   <p class="hint">動画のまとめなどをコンボの形式にしてもらうときの依頼文です。</p>
   <pre>${esc(PROMPT)}</pre>
