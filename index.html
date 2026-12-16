@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="コンボ帳">
-<meta name="theme-color" content="#ff2e88">
+<meta name="theme-color" content="#ececf0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -667,8 +667,9 @@ function go(v){view=v;renderAll();scrollTo(0,0)}
 function openChar(id){ui.cur=id;ui.recent=[id,...(ui.recent||[]).filter(x=>x!==id)].slice(0,4);saveUI();st.k=-1;st.tag='';st.q='';$('q').value='';go('char')}
 function badge(n){return ''}
 const PALS=[['dark','ダーク','#121214','#ececf0'],['light','ライト','#f4f4f6','#16161a'],['night','パープル','#1c0a22','#ff2e88']];
-function setPal(p){if(!PALS.some(x=>x[0]===p))p=p==='paper'?'light':p?'dark':'night';ui.pal=p;saveUI();if(p&&p!=='night')document.documentElement.dataset.pal=p;else delete document.documentElement.dataset.pal;const m=document.querySelector('meta[name=theme-color]');const P=PALS.find(x=>x[0]===(p||'night'));if(m&&P)m.content=P[3]}
-setPal(ui.pal||'night');
+function setPal(p){if(!PALS.some(x=>x[0]===p))p=p==='paper'?'light':'dark';ui.pal=p;saveUI();if(p&&p!=='night')document.documentElement.dataset.pal=p;else delete document.documentElement.dataset.pal;const m=document.querySelector('meta[name=theme-color]');const P=PALS.find(x=>x[0]===(p||'night'));if(m&&P)m.content=P[3]}
+if(ui.palV!==2){ui.pal='dark';ui.palV=2;saveUI()}
+setPal(ui.pal||'dark');
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function installHTML(){if(standalone||ui.hideInstall)return '';
@@ -707,7 +708,7 @@ function homeHTML(){
   <div class="row"><button type="button" class="btn pri" data-a="backup">バックアップを保存</button><button type="button" class="btn" data-a="restore">バックアップから復元</button></div></div>
   <input type="file" id="restoreFile" accept=".json,application/json" hidden>
   <h2>テーマカラー</h2>
-  <div class="sw">${PALS.map(([k,l,b,a])=>`<button type="button" data-pal="${k}" aria-pressed="${(ui.pal||'night')===k}"><i style="background:linear-gradient(135deg,${b} 50%,${a} 50%)"></i>${l}</button>`).join('')}</div>
+  <div class="sw">${PALS.map(([k,l,b,a])=>`<button type="button" data-pal="${k}" aria-pressed="${(ui.pal||'dark')===k}"><i style="background:linear-gradient(135deg,${b} 50%,${a} 50%)"></i>${l}</button>`).join('')}</div>
   </div>`;
 }
 const PROMPT=`次のコンボ情報を、下の形式のテキストに変換してください。説明は不要で、テキストだけを出力してください。
